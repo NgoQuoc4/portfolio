@@ -187,7 +187,7 @@ export const defaultFreelanceJobs: FreelanceJob[] = [
     ],
     tech_stack: ['Next.js 14', 'NestJS', 'TypeScript', 'MySQL', 'Prisma', 'TailwindCSS'],
     metrics: 'Tăng 140% lượt đăng ký học trực tuyến trong tháng đầu tiên ra mắt, điểm PageSpeed đạt 98/100.',
-    image_url: 'https://res.cloudinary.com/dguad3xyf/image/upload/v1786779310/premium_photo-1661290231745-15f1ed6fea88_gcrnme.avif',
+    image_url: 'https://images.unsplash.com/photo-1661956602944-249bcd04b63f?w=800&q=80',
     live_demo: 'http://trangsakiaonline.com/',
     status: 'completed',
     featured: true,

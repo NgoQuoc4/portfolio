@@ -95,10 +95,11 @@ function AdminShellContent({ children }: { children?: React.ReactNode }) {
 
   const fetchBackendData = useCallback(async () => {
     try {
+      const hasToken = typeof window !== 'undefined' && !!localStorage.getItem('token');
       const [profRes, projRes, msgRes] = await Promise.allSettled([
         api.get('/profile'),
         api.get('/projects'),
-        api.get('/messages'),
+        hasToken ? api.get('/messages') : Promise.resolve({ data: null }),
       ]);
 
       if (profRes.status === 'fulfilled' && profRes.value.data) {
