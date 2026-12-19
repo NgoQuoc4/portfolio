@@ -24,32 +24,34 @@ export default function ResumePage() {
   const [resume, setResume] = useState<ResumeData>(defaultResume);
 
   useEffect(() => {
-    try {
-      const localResume = localStorage.getItem('portfolio_resume');
-      if (localResume) {
-        const parsed = JSON.parse(localResume);
-        setResume((prev) => ({ ...prev, ...parsed }));
-      } else {
-        // Fallback: merge basic identity from portfolio_profile if customized
-        const localProf = localStorage.getItem('portfolio_profile');
-        if (localProf) {
-          const prof = JSON.parse(localProf);
-          setResume((prev) => ({
-            ...prev,
-            name: prof.name || prev.name,
-            title: prof.title || prev.title,
-            avatar_url: prof.avatar_url || prev.avatar_url,
-            location: prof.location || prev.location,
-            email: prof.email || prev.email,
-            phone: prof.phone || prev.phone,
-            github_url: prof.social_links?.github || prev.github_url,
-            ...(prof.resume_data || {}),
-          }));
+    queueMicrotask(() => {
+      try {
+        const localResume = localStorage.getItem('portfolio_resume');
+        if (localResume) {
+          const parsed = JSON.parse(localResume);
+          setResume((prev) => ({ ...prev, ...parsed }));
+        } else {
+          // Fallback: merge basic identity from portfolio_profile if customized
+          const localProf = localStorage.getItem('portfolio_profile');
+          if (localProf) {
+            const prof = JSON.parse(localProf);
+            setResume((prev) => ({
+              ...prev,
+              name: prof.name || prev.name,
+              title: prof.title || prev.title,
+              avatar_url: prof.avatar_url || prev.avatar_url,
+              location: prof.location || prev.location,
+              email: prof.email || prev.email,
+              phone: prof.phone || prev.phone,
+              github_url: prof.social_links?.github || prev.github_url,
+              ...(prof.resume_data || {}),
+            }));
+          }
         }
+      } catch (e) {
+        console.warn('Lỗi khi nạp dữ liệu resume:', e);
       }
-    } catch (e) {
-      console.warn('Lỗi khi nạp dữ liệu resume:', e);
-    }
+    });
   }, []);
 
   const handlePrint = () => {

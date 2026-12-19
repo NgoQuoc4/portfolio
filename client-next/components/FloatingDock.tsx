@@ -30,7 +30,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({ showProjects = true 
 
   useEffect(() => {
     // Check admin auth once on mount
-    setIsAdmin(!!localStorage.getItem('token'));
+    queueMicrotask(() => setIsAdmin(!!localStorage.getItem('token')));
   }, []);
 
   useEffect(() => {

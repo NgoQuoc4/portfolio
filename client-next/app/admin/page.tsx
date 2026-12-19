@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import api from '@/lib/api';
 import {
   defaultProfile,
@@ -76,52 +76,7 @@ function AdminDashboardContent() {
   const [uploadingMediaFile, setUploadingMediaFile] = useState(false);
   const [uploading, setUploading] = useState<string | null>(null);
 
-  // Initialize Data
-  useEffect(() => {
-    // Check active session cookie
-    fetch('/api/auth')
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.authenticated) setIsAuthenticated(true);
-      })
-      .catch(() => {});
-
-    // Load from localStorage
-    try {
-      const localProf = localStorage.getItem('portfolio_profile');
-      if (localProf) {
-        const parsed = JSON.parse(localProf);
-        setProfile(parsed);
-        setSkillsString(Array.isArray(parsed.skills) ? parsed.skills.join(', ') : '');
-      } else {
-        setSkillsString((defaultProfile.skills || []).join(', '));
-      }
-
-      const localProj = localStorage.getItem('portfolio_projects');
-      if (localProj) setProjects(JSON.parse(localProj));
-
-      const localJobs = localStorage.getItem('portfolio_freelance_jobs');
-      if (localJobs) setFreelanceJobs(JSON.parse(localJobs));
-
-      const localExp = localStorage.getItem('portfolio_experiences');
-      if (localExp) setExperiences(JSON.parse(localExp));
-
-      const localResume = localStorage.getItem('portfolio_resume');
-      if (localResume) setResumeData(JSON.parse(localResume));
-
-      const savedTheme = localStorage.getItem('portfolio_theme');
-      if (savedTheme) {
-        setIsDarkMode(savedTheme === 'dark');
-        if (savedTheme === 'dark') document.documentElement.classList.add('dark');
-        else document.documentElement.classList.remove('dark');
-      }
-    } catch {}
-
-    fetchBackendData();
-    fetchMediaList();
-  }, []);
-
-  const fetchBackendData = async () => {
+  const fetchBackendData = useCallback(async () => {
     try {
       const [profRes, projRes, msgRes] = await Promise.allSettled([
         api.get('/profile'),
@@ -154,7 +109,76 @@ function AdminDashboardContent() {
     } catch (err) {
       console.warn('Backend data load deferred:', err);
     }
-  };
+  }, []);
+
+  const fetchMediaList = useCallback(async () => {
+    setLoadingMedia(true);
+    try {
+      const res = await fetch('/api/media');
+      const data = await res.json();
+      if (data.success && Array.isArray(data.resources)) {
+        setMediaList(data.resources);
+      }
+    } catch (err) {
+      console.warn('Không thể tải danh sách ảnh Cloudinary:', err);
+    } finally {
+      setLoadingMedia(false);
+    }
+  }, []);
+
+  // Initialize Data
+  useEffect(() => {
+    const init = async () => {
+      let authed = !!localStorage.getItem('token');
+      try {
+        const res = await fetch('/api/auth');
+        const data = await res.json();
+        if (data.authenticated) authed = true;
+      } catch {}
+
+      if (authed) {
+        setIsAuthenticated(true);
+      }
+
+      // Load from localStorage
+      try {
+        const localProf = localStorage.getItem('portfolio_profile');
+        if (localProf) {
+          const parsed = JSON.parse(localProf);
+          setProfile(parsed);
+          setSkillsString(Array.isArray(parsed.skills) ? parsed.skills.join(', ') : '');
+        } else {
+          setSkillsString((defaultProfile.skills || []).join(', '));
+        }
+
+        const localProj = localStorage.getItem('portfolio_projects');
+        if (localProj) setProjects(JSON.parse(localProj));
+
+        const localJobs = localStorage.getItem('portfolio_freelance_jobs');
+        if (localJobs) setFreelanceJobs(JSON.parse(localJobs));
+
+        const localExp = localStorage.getItem('portfolio_experiences');
+        if (localExp) setExperiences(JSON.parse(localExp));
+
+        const localResume = localStorage.getItem('portfolio_resume');
+        if (localResume) setResumeData(JSON.parse(localResume));
+
+        const savedTheme = localStorage.getItem('portfolio_theme');
+        if (savedTheme) {
+          setIsDarkMode(savedTheme === 'dark');
+          if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+          else document.documentElement.classList.remove('dark');
+        }
+      } catch {}
+
+      if (authed) {
+        fetchBackendData();
+        fetchMediaList();
+      }
+    };
+
+    void init();
+  }, [fetchBackendData, fetchMediaList]);
 
   const handleLogout = async () => {
     localStorage.removeItem('token');
@@ -190,7 +214,6 @@ function AdminDashboardContent() {
 
       const res = await fetch('/api/upload', {
         method: 'POST',
-        headers: { 'x-admin-secret': process.env.NEXT_PUBLIC_ADMIN_API_SECRET || '' },
         body: formData,
       });
 
@@ -209,8 +232,9 @@ function AdminDashboardContent() {
 
       showToast('Đã tải ảnh lên Cloudinary thành công!', 'success');
       await fetchMediaList();
-    } catch (err: any) {
-      showToast(err.message || 'Lỗi khi tải ảnh lên Cloudinary', 'error');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Lỗi khi tải ảnh lên Cloudinary';
+      showToast(message, 'error');
     } finally {
       setUploading(null);
       e.target.value = '';
@@ -218,21 +242,6 @@ function AdminDashboardContent() {
   };
 
   // Media List Actions
-  const fetchMediaList = async () => {
-    setLoadingMedia(true);
-    try {
-      const res = await fetch('/api/media');
-      const data = await res.json();
-      if (data.success && Array.isArray(data.resources)) {
-        setMediaList(data.resources);
-      }
-    } catch (err) {
-      console.warn('Không thể tải danh sách ảnh Cloudinary:', err);
-    } finally {
-      setLoadingMedia(false);
-    }
-  };
-
   const handleUploadMediaFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -244,7 +253,6 @@ function AdminDashboardContent() {
 
       const res = await fetch('/api/upload', {
         method: 'POST',
-        headers: { 'x-admin-secret': process.env.NEXT_PUBLIC_ADMIN_API_SECRET || '' },
         body: formData,
       });
 
@@ -255,8 +263,9 @@ function AdminDashboardContent() {
 
       showToast('Đã tải ảnh lên Cloudinary thành công!', 'success');
       await fetchMediaList();
-    } catch (err: any) {
-      showToast(err.message || 'Lỗi khi tải ảnh lên Cloudinary', 'error');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Lỗi khi tải ảnh lên Cloudinary';
+      showToast(message, 'error');
     } finally {
       setUploadingMediaFile(false);
       e.target.value = '';
@@ -275,8 +284,9 @@ function AdminDashboardContent() {
 
       setMediaList((prev) => prev.filter((m) => m.public_id !== publicId));
       showToast('Đã xóa ảnh khỏi Cloudinary thành công!', 'info');
-    } catch (err: any) {
-      showToast(err.message || 'Lỗi khi xóa ảnh khỏi Cloudinary', 'error');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Lỗi khi xóa ảnh khỏi Cloudinary';
+      showToast(message, 'error');
     }
   };
 
@@ -409,6 +419,7 @@ function AdminDashboardContent() {
         onLoginSuccess={() => {
           setIsAuthenticated(true);
           fetchBackendData();
+          fetchMediaList();
         }}
       />
     );

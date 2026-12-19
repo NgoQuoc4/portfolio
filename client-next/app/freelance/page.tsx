@@ -50,35 +50,39 @@ export default function FreelancePage() {
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
-    // Theme sync
-    if (typeof document !== 'undefined') {
-      const isDark = document.body.classList.contains('dark-mode') || localStorage.getItem('dark-mode') === 'true';
-      setIsDarkMode(isDark);
-      if (isDark) {
-        document.body.classList.add('dark-mode');
-      }
-    }
-
-    // Load jobs from localStorage or fallback to defaults
-    try {
-      const cachedProfile = localStorage.getItem('portfolio_profile');
-      if (cachedProfile) {
-        const parsedProf = JSON.parse(cachedProfile);
-        if (parsedProf && typeof parsedProf.show_freelance_jobs === 'boolean') {
-          setShowFreelanceJobs(parsedProf.show_freelance_jobs);
+    const hydrate = async () => {
+      await Promise.resolve();
+      // Theme sync
+      if (typeof document !== 'undefined') {
+        const isDark = document.body.classList.contains('dark-mode') || localStorage.getItem('dark-mode') === 'true';
+        setIsDarkMode(isDark);
+        if (isDark) {
+          document.body.classList.add('dark-mode');
         }
       }
 
-      const local = localStorage.getItem('portfolio_freelance_jobs');
-      if (local) {
-        const parsed = JSON.parse(local);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setJobs(parsed);
+      // Load jobs from localStorage or fallback to defaults
+      try {
+        const cachedProfile = localStorage.getItem('portfolio_profile');
+        if (cachedProfile) {
+          const parsedProf = JSON.parse(cachedProfile);
+          if (parsedProf && typeof parsedProf.show_freelance_jobs === 'boolean') {
+            setShowFreelanceJobs(parsedProf.show_freelance_jobs);
+          }
         }
+
+        const local = localStorage.getItem('portfolio_freelance_jobs');
+        if (local) {
+          const parsed = JSON.parse(local);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setJobs(parsed);
+          }
+        }
+      } catch (e) {
+        console.warn('Using default freelance jobs:', e);
       }
-    } catch (e) {
-      console.warn('Using default freelance jobs:', e);
-    }
+    };
+    void hydrate();
   }, []);
 
   const openPreview = (job: FreelanceJob) => {
@@ -464,7 +468,7 @@ export default function FreelancePage() {
                         </div>
 
                         <p className="text-xs text-ink italic leading-relaxed mb-3">
-                          "{job.testimonial.quote}"
+                          &ldquo;{job.testimonial.quote}&rdquo;
                         </p>
 
                         <div className="flex items-center gap-2">

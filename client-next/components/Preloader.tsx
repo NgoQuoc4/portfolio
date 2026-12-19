@@ -24,13 +24,15 @@ export const Preloader: React.FC<PreloaderProps> = ({
       const isBot = /lighthouse|googlebot|chrome-lighthouse|insights|headless/i.test(navigator.userAgent);
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (isBot || prefersReduced || sessionStorage.getItem('preloader_shown')) {
-        setIsRemoved(true);
-        if (onComplete) onComplete();
+        queueMicrotask(() => {
+          setIsRemoved(true);
+          if (onComplete) onComplete();
+        });
         return;
       }
     }
 
-    setMounted(true);
+    queueMicrotask(() => setMounted(true));
 
     // Khóa cuộn trang khi đang chạy preloader
     document.body.style.overflow = 'hidden';

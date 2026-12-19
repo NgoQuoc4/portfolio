@@ -40,7 +40,7 @@ export const MessagesTab: React.FC<MessagesTabProps> = ({
                 {m.message}
               </p>
               <span className="font-mono text-[10px] text-slate-400 mt-3 block">
-                {new Date(m.createdAt || Date.now()).toLocaleString()}
+                {m.createdAt ? new Date(m.createdAt).toLocaleString() : 'Vừa xong'}
               </span>
             </div>
             <button

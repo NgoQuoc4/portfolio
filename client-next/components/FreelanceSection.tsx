@@ -49,17 +49,19 @@ export const FreelanceSection: React.FC<FreelanceSectionProps> = ({
   const [bookingSuccess, setBookingSuccess] = useState(false);
 
   useEffect(() => {
-    try {
-      const local = localStorage.getItem('portfolio_freelance_jobs');
-      if (local) {
-        const parsed = JSON.parse(local);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setJobs(parsed);
+    queueMicrotask(() => {
+      try {
+        const local = localStorage.getItem('portfolio_freelance_jobs');
+        if (local) {
+          const parsed = JSON.parse(local);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setJobs(parsed);
+          }
         }
+      } catch (e) {
+        console.warn('Using default freelance jobs for section:', e);
       }
-    } catch (e) {
-      console.warn('Using default freelance jobs for section:', e);
-    }
+    });
   }, []);
 
   const currentJob = jobs[selectedJobIndex] || jobs[0] || defaultFreelanceJobs[0];
@@ -269,7 +271,7 @@ export const FreelanceSection: React.FC<FreelanceSectionProps> = ({
                     <span className="text-[11px] font-mono font-bold text-ink ml-1.5">5.0</span>
                   </div>
                   <p className="text-xs text-ink italic leading-relaxed mb-2">
-                    "{currentJob.testimonial.quote}"
+                    &ldquo;{currentJob.testimonial.quote}&rdquo;
                   </p>
                   <p className="text-xs font-bold text-ink">
                     {currentJob.testimonial.author}

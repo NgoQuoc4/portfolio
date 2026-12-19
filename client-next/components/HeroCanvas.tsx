@@ -28,11 +28,13 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
 
   // Restore dark mode preference on mount
   useEffect(() => {
-    const saved = localStorage.getItem('dark-mode');
-    if (saved === 'true') {
-      setIsDarkMode(true);
-      document.body.classList.add('dark-mode');
-    }
+    queueMicrotask(() => {
+      const saved = localStorage.getItem('dark-mode');
+      if (saved === 'true') {
+        setIsDarkMode(true);
+        document.body.classList.add('dark-mode');
+      }
+    });
   }, []);
 
   const toggleMood = () => {

@@ -68,9 +68,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
       // 2. Also background sync to NestJS database if available
       api.post('/messages', form).catch(() => {});
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : '';
       setErrorMessage(
-        err?.message || `Không thể gửi tin nhắn lúc này. Vui lòng liên hệ trực tiếp: ${email}`
+        message || `Không thể gửi tin nhắn lúc này. Vui lòng liên hệ trực tiếp: ${email}`
       );
       setStatus('error');
     } finally {

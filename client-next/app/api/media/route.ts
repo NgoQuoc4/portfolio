@@ -5,15 +5,27 @@ const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
 const apiKey = process.env.CLOUDINARY_API_KEY;
 const apiSecret = process.env.CLOUDINARY_API_SECRET;
 
+interface CloudinaryResource {
+  public_id: string;
+  secure_url: string;
+  format: string;
+  width: number;
+  height: number;
+  bytes: number;
+  created_at: string;
+}
+
 function getAuthHeader() {
-  if (!apiKey || !apiSecret) throw new Error('Cloudinary credentials not configured');
+  if (!cloudName || !apiKey || !apiSecret) {
+    throw new Error('Cloudinary credentials not configured');
+  }
   return `Basic ${Buffer.from(`${apiKey}:${apiSecret}`).toString('base64')}`;
 }
 
 // 1. GET: Lấy danh sách toàn bộ ảnh đã upload trên Cloudinary
 export async function GET(req: NextRequest) {
-  const authHeader = getAuthHeader();
   try {
+    const authHeader = getAuthHeader();
     const { searchParams } = new URL(req.url);
     const maxResults = searchParams.get('max_results') || '100';
 
@@ -41,9 +53,9 @@ export async function GET(req: NextRequest) {
     }
 
     // Đảm bảo chỉ nhận những file bắt đầu bằng ngoquoc_portfolio/
-    const resources = (data.resources || [])
-      .filter((r: any) => r.public_id.startsWith(prefix) || r.public_id.startsWith('ngoquoc_portfolio'))
-      .map((r: any) => ({
+    const resources = ((data.resources || []) as CloudinaryResource[])
+      .filter((r) => r.public_id.startsWith(prefix) || r.public_id.startsWith('ngoquoc_portfolio'))
+      .map((r) => ({
         public_id: r.public_id,
         url: r.secure_url,
         format: r.format,
@@ -60,9 +72,10 @@ export async function GET(req: NextRequest) {
       resources,
       next_cursor: data.next_cursor || null,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Lỗi hệ thống khi tải ảnh Cloudinary';
     return NextResponse.json(
-      { error: err.message || 'Lỗi hệ thống khi tải ảnh Cloudinary' },
+      { error: message },
       { status: 500 }
     );
   }
@@ -111,9 +124,10 @@ export async function DELETE(req: NextRequest) {
       message: `Đã xóa ảnh "${publicId}" thành công khỏi Cloudinary!`,
       result: data,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Lỗi hệ thống khi xóa ảnh Cloudinary';
     return NextResponse.json(
-      { error: err.message || 'Lỗi hệ thống khi xóa ảnh Cloudinary' },
+      { error: message },
       { status: 500 }
     );
   }

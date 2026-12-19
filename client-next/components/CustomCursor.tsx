@@ -24,7 +24,7 @@ export const CustomCursor = () => {
     const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
     if (!mediaQuery.matches) return;
 
-    setIsEnabled(true);
+    queueMicrotask(() => setIsEnabled(true));
 
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;

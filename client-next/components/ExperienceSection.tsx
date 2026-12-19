@@ -34,17 +34,19 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   useEffect(() => {
-    try {
-      const local = localStorage.getItem('portfolio_experiences');
-      if (local) {
-        const parsed = JSON.parse(local);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setExperiences(parsed);
+    queueMicrotask(() => {
+      try {
+        const local = localStorage.getItem('portfolio_experiences');
+        if (local) {
+          const parsed = JSON.parse(local);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setExperiences(parsed);
+          }
         }
+      } catch (e) {
+        console.warn('Using fallback experiences:', e);
       }
-    } catch (e) {
-      console.warn('Using fallback experiences:', e);
-    }
+    });
   }, []);
 
   const currentExp = experiences[selectedIndex] || experiences[0] || defaultExperiences[0];

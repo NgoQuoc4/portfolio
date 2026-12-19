@@ -24,13 +24,15 @@ export default function Home() {
 
   useEffect(() => {
     // Hydrate from localStorage for instant customization updates
-    try {
-      const cachedProfile = localStorage.getItem('portfolio_profile');
-      if (cachedProfile) setProfile(JSON.parse(cachedProfile));
+    queueMicrotask(() => {
+      try {
+        const cachedProfile = localStorage.getItem('portfolio_profile');
+        if (cachedProfile) setProfile(JSON.parse(cachedProfile));
 
-      const cachedProjects = localStorage.getItem('portfolio_projects');
-      if (cachedProjects) setProjects(JSON.parse(cachedProjects));
-    } catch (e) {}
+        const cachedProjects = localStorage.getItem('portfolio_projects');
+        if (cachedProjects) setProjects(JSON.parse(cachedProjects));
+      } catch {}
+    });
   }, []);
 
   return (

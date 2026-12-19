@@ -88,15 +88,15 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
             key={proj._id || idx}
             className="snap-start w-full md:sticky md:top-0 md:h-[var(--slot-h)] mb-8 md:mb-0 md:flex md:flex-col md:justify-center"
             style={{
-              ['--slot-h' as any]: 'calc(100dvh - 170px)',
+              '--slot-h': 'calc(100dvh - 170px)',
               zIndex: (idx + 1) * 10,
-            }}
+            } as React.CSSProperties}
           >
             <div
               className="max-w-[1400px] mx-auto w-full px-6 md:px-12 h-auto md:h-[var(--card-h)]"
               style={{
-                ['--card-h' as any]: 'min(calc(100dvh - 190px), 620px)',
-              }}
+                '--card-h': 'min(calc(100dvh - 190px), 620px)',
+              } as React.CSSProperties}
             >
               <div
                 data-project-card="true"

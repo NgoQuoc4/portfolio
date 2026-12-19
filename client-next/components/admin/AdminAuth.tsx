@@ -24,6 +24,12 @@ export const AdminAuth: React.FC<AdminAuthProps> = ({ onLoginSuccess }) => {
       const res = await api.post('/auth/login', { username, password });
       const jwtToken = res.data.token;
       localStorage.setItem('token', jwtToken);
+      // Đồng bộ thêm Next.js cookie session (best-effort) để dùng cho /api/upload và /api/media
+      await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      }).catch(() => {});
       onLoginSuccess();
       return;
     } catch {

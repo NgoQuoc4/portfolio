@@ -150,14 +150,16 @@ export async function POST(req: Request) {
       success: true,
       message: 'Tin nhắn đã được gửi thành công!',
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Lỗi khi gửi email:', error);
+    const message =
+      error instanceof Error
+        ? error.message
+        : 'Đã xảy ra lỗi khi gửi email. Vui lòng kiểm tra lại cấu hình tài khoản.';
     return NextResponse.json(
       {
         success: false,
-        error:
-          error?.message ||
-          'Đã xảy ra lỗi khi gửi email. Vui lòng kiểm tra lại cấu hình tài khoản.',
+        error: message,
       },
       { status: 500 }
     );
