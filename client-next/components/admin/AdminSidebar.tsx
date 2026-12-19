@@ -155,8 +155,9 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                     const Icon = item.icon;
                     const isActive = activeTab === item.id;
                     return (
-                      <button
+                      <Link
                         key={item.id}
+                        href={item.href}
                         onClick={() => {
                           setActiveTab(item.id);
                           setSidebarOpen(false);
@@ -199,7 +200,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                             {item.badge}
                           </span>
                         )}
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>

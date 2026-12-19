@@ -16,6 +16,7 @@ export type PageFilterId = 'all' | 'home' | 'freelance' | 'resume' | 'system';
 
 export interface NavItem {
   id: AdminTabId;
+  href: string;
   label: string;
   icon: React.ElementType;
   desc: string;
