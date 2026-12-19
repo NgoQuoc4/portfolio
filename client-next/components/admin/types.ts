@@ -1,6 +1,7 @@
 import React from 'react';
 
 export type AdminTabId =
+  | 'overview'
   | 'hero'
   | 'about'
   | 'projects'
@@ -12,7 +13,7 @@ export type AdminTabId =
   | 'media'
   | 'messages';
 
-export type PageFilterId = 'all' | 'home' | 'freelance' | 'resume' | 'system';
+export type PageFilterId = 'all' | 'content' | 'portfolio' | 'system';
 
 export interface NavItem {
   id: AdminTabId;
@@ -20,7 +21,7 @@ export interface NavItem {
   label: string;
   icon: React.ElementType;
   desc: string;
-  pageId: 'home' | 'freelance' | 'resume' | 'system';
+  pageId: 'content' | 'portfolio' | 'system';
   pageName: string;
   pagePath: string;
   count?: number;
@@ -28,11 +29,11 @@ export interface NavItem {
 }
 
 export interface PageSectionGroup {
-  id: 'home' | 'freelance' | 'resume' | 'system';
+  id: 'content' | 'portfolio' | 'system';
   title: string;
-  path: string;
-  badge: string;
-  description: string;
+  path?: string;
+  badge?: string;
+  description?: string;
   items: NavItem[];
 }
 
