@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'cdn.jsdelivr.net' },
       { protocol: 'http', hostname: 'trangsakiaonline.com' },
       { protocol: 'https', hostname: 'trangsakiaonline.com' },
+      { protocol: 'https', hostname: 'kimtuyen.blog' },
+      { protocol: 'https', hostname: 'www.kimtuyen.blog' },
     ],
   },
 };
