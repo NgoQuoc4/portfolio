@@ -73,6 +73,7 @@ function AdminShellContent({ children }: { children?: React.ReactNode }) {
 
   // Authentication & Global Shell State
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [hasBackendToken, setHasBackendToken] = useState<boolean>(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [selectedPageFilter, setSelectedPageFilter] = useState<PageFilterId>('all');
@@ -145,7 +146,9 @@ function AdminShellContent({ children }: { children?: React.ReactNode }) {
   // Initialize Data
   useEffect(() => {
     const init = async () => {
-      let authed = !!localStorage.getItem('token');
+      const hasJwt = !!localStorage.getItem('token');
+      setHasBackendToken(hasJwt);
+      let authed = hasJwt;
       try {
         const res = await fetch('/api/auth');
         const data = await res.json();
@@ -412,6 +415,7 @@ function AdminShellContent({ children }: { children?: React.ReactNode }) {
       <AdminAuth
         onLoginSuccess={() => {
           setIsAuthenticated(true);
+          setHasBackendToken(!!localStorage.getItem('token'));
           fetchBackendData();
           fetchMediaList();
         }}
@@ -448,6 +452,20 @@ function AdminShellContent({ children }: { children?: React.ReactNode }) {
         />
 
         <main className="flex-1 px-4 sm:px-8 lg:px-10 py-8 max-w-6xl w-full mx-auto">
+          {!hasBackendToken && (
+            <div className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-xs sm:text-sm text-amber-800 dark:text-amber-200">
+                Bạn đang dùng phiên Next.js (chưa có JWT token từ Backend Render), nên thao tác <strong>Đồng bộ lên DB / Lưu MongoDB</strong> sẽ bị 401.
+              </p>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-semibold hover:bg-amber-600 transition-colors shrink-0 cursor-pointer"
+              >
+                Đăng xuất &amp; Đăng nhập lại
+              </button>
+            </div>
+          )}
           {activeTab === 'hero' && (
             <HeroTab
               profile={profile}

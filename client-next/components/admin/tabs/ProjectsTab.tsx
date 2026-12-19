@@ -273,6 +273,14 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
   };
 
   const handleSyncDefaultProjectsToDb = async () => {
+    if (typeof window !== 'undefined' && !localStorage.getItem('token')) {
+      showToast(
+        'Chưa có JWT token từ Backend (bạn đang dùng phiên cookie Next.js). Hãy bấm Đăng xuất ở góc trên/sidebar rồi đăng nhập lại bằng tài khoản NestJS!',
+        'error'
+      );
+      return;
+    }
+
     try {
       const existingRes = await api.get('/projects');
       const dbProjects: ProjectItem[] = Array.isArray(existingRes.data) ? existingRes.data : [];
@@ -303,8 +311,16 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
           : 'Database MongoDB đã có đầy đủ các dự án mặc định!',
         'success'
       );
-    } catch {
-      showToast('Không thể đồng bộ lên Database. Hãy kiểm tra kết nối backend & đăng nhập!', 'error');
+    } catch (err: unknown) {
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      if (status === 401) {
+        showToast(
+          'Phiên đăng nhập Backend (JWT) đã hết hạn (401). Vui lòng Đăng xuất và đăng nhập lại!',
+          'error'
+        );
+      } else {
+        showToast('Không thể đồng bộ lên Database. Hãy kiểm tra kết nối backend!', 'error');
+      }
     }
   };
 
