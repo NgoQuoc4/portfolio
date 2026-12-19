@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import api from '@/lib/api';
 import { defaultResume } from '@/lib/defaults';
+import { TechStackInput } from '../TechStackInput';
 import type {
   ResumeData,
   ResumeExperienceItem,
@@ -1395,13 +1396,11 @@ export const ResumeTab: React.FC<ResumeTabProps> = ({
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-mono text-slate-500 mb-1">Công nghệ sử dụng (ngăn cách bằng dấu phẩy)</label>
-              <input
-                type="text"
+              <TechStackInput
+                label="Công nghệ sử dụng"
                 value={resumeProjForm.tech_stack}
-                onChange={(e) => setResumeProjForm({ ...resumeProjForm, tech_stack: e.target.value })}
-                placeholder="Next.js 15, NestJS, TypeScript, TailwindCSS, MongoDB"
-                className="w-full px-3.5 py-2 rounded-xl bg-surface-1 border border-border text-xs text-ink focus:border-pink-500 focus:outline-none"
+                onChange={(val) => setResumeProjForm({ ...resumeProjForm, tech_stack: val })}
+                suggestions={[...(profile.skills || []), ...projects.flatMap((p) => p.tech_stack || [])]}
               />
             </div>
 

@@ -3,6 +3,7 @@
 import React from 'react';
 import { User } from 'lucide-react';
 import type { Profile } from '@/lib/types';
+import { TechStackInput } from '../TechStackInput';
 
 interface AboutTabProps {
   profile: Profile;
@@ -86,21 +87,12 @@ export const AboutTab: React.FC<AboutTabProps> = ({
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-mono text-slate-500 mb-1">
-              Danh sách Kỹ năng cốt lõi (ngăn cách bằng dấu phẩy)
-            </label>
-            <textarea
-              rows={3}
-              value={skillsString}
-              onChange={(e) => setSkillsString(e.target.value)}
-              placeholder="ReactJS, NextJS, TypeScript, NestJS, NodeJS, ExpressJS, TailwindCSS..."
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-2 border border-border text-sm text-ink focus:border-pink-500 focus:outline-none font-mono text-xs leading-relaxed"
-            />
-            <p className="text-[11px] text-slate-400 mt-1">
-              Mỗi kỹ năng ngăn cách bằng dấu phẩy sẽ được tự động hiển thị thành một pill badge đẹp mắt.
-            </p>
-          </div>
+          <TechStackInput
+            label="Danh sách Kỹ năng cốt lõi"
+            value={skillsString}
+            onChange={setSkillsString}
+            placeholder="Nhập kỹ năng rồi nhấn Enter (hoặc chọn từ gợi ý)..."
+          />
         </div>
 
         <div className="pt-6 mt-6 border-t border-border flex justify-end">

@@ -18,6 +18,7 @@ import {
 import api from '@/lib/api';
 import { defaultFreelanceJobs } from '@/lib/defaults';
 import type { Profile, FreelanceJob } from '@/lib/types';
+import { TechStackInput } from '../TechStackInput';
 
 interface FreelanceTabProps {
   profile: Profile;
@@ -285,19 +286,12 @@ export const FreelanceTab: React.FC<FreelanceTabProps> = ({
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-mono text-slate-500 mb-1">
-              Công nghệ sử dụng (Tech Stack - ngăn cách bằng dấu phẩy) *
-            </label>
-            <input
-              type="text"
-              required
-              value={jobForm.tech_stack}
-              onChange={(e) => setJobForm({ ...jobForm, tech_stack: e.target.value })}
-              placeholder="Next.js, NestJS, TailwindCSS, MongoDB, Redis, Docker"
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-2 border border-border text-sm text-ink focus:border-pink-500 focus:outline-none"
-            />
-          </div>
+          <TechStackInput
+            label="Công nghệ sử dụng (Tech Stack)"
+            value={jobForm.tech_stack}
+            onChange={(val) => setJobForm({ ...jobForm, tech_stack: val })}
+            suggestions={profile.skills || []}
+          />
 
           <div>
             <label className="block text-xs font-mono text-slate-500 mb-1">

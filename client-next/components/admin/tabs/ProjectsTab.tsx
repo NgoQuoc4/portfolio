@@ -22,6 +22,7 @@ import api from '@/lib/api';
 import { defaultProjects } from '@/lib/defaults';
 import type { Profile, ProjectItem } from '@/lib/types';
 import { MediaPickerModal } from '../MediaPickerModal';
+import { TechStackInput } from '../TechStackInput';
 import type { MediaResource } from '../types';
 
 interface ProjectsTabProps {
@@ -746,14 +747,11 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-mono text-slate-500 mb-1">Tech Stack (ngăn cách bằng dấu phẩy)</label>
-            <input
-              type="text"
-              required
+            <TechStackInput
+              label="Tech Stack"
               value={projectForm.tech_stack}
-              onChange={(e) => setProjectForm({ ...projectForm, tech_stack: e.target.value })}
-              placeholder="Next.js, NestJS, TypeScript, Prisma ORM, MySQL"
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-2 border border-border text-sm text-ink focus:border-pink-500 focus:outline-none"
+              onChange={(val) => setProjectForm({ ...projectForm, tech_stack: val })}
+              suggestions={profile.skills || []}
             />
           </div>
 

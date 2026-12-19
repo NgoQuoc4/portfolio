@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { defaultExperiences } from '@/lib/defaults';
 import type { Profile, ExperienceItem } from '@/lib/types';
+import { TechStackInput } from '../TechStackInput';
 
 interface ExperienceTabProps {
   profile: Profile;
@@ -339,15 +340,11 @@ export const ExperienceTab: React.FC<ExperienceTabProps> = ({
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-mono text-slate-500 mb-1">
-              Công nghệ sử dụng chính (Ngăn cách bằng dấu phẩy)
-            </label>
-            <input
-              type="text"
+            <TechStackInput
+              label="Công nghệ sử dụng chính"
               value={expForm.tech_stack}
-              onChange={(e) => setExpForm({ ...expForm, tech_stack: e.target.value })}
-              placeholder="ReactJS, Next.js, TypeScript, NestJS, TailwindCSS, Liquid"
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-2 border border-border text-sm text-ink focus:border-pink-500 focus:outline-none font-mono text-xs"
+              onChange={(val) => setExpForm({ ...expForm, tech_stack: val })}
+              suggestions={profile.skills || []}
             />
           </div>
         </div>
