@@ -51,6 +51,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   brands = defaultBrands,
   avatarUrl = 'https://res.cloudinary.com/dguad3xyf/image/upload/v1776242078/MeUJ0ogEM8MjZvYWfSb9_665822b791856_cvtpl_yljpfv.jpg',
 }) => {
+  const displayBrands = brands && brands.length > 0 ? brands : defaultBrands;
   return (
     <section id="about" className="snap-start relative min-h-[100dvh] md:h-dvh flex flex-col justify-center py-10 md:py-0 bg-surface-1 overflow-x-hidden md:overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 w-full">
@@ -143,7 +144,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               Công nghệ &amp; Nền tảng chuyên môn
             </p>
             <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:gap-3.5">
-              {brands.map((b) => (
+              {displayBrands.map((b) => (
                 <div
                   key={b.name}
                   className="group flex flex-col items-center justify-center p-3.5 sm:p-4 rounded-xl bg-surface-2 border border-border hover:border-pink-500 transition-all duration-300 hover:scale-105 shadow-2xs"
