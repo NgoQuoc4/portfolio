@@ -114,6 +114,36 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
     window.scrollTo({ top: 300, behavior: 'smooth' });
   };
 
+  const isMongoId = (id?: string) => !!id && /^[a-f\d]{24}$/i.test(id);
+
+  const syncProjectToBackend = async (proj: ProjectItem): Promise<ProjectItem | null> => {
+    const payload: Partial<ProjectItem> = {
+      title: proj.title,
+      description: proj.description,
+      image_url: proj.image_url,
+      tech_stack: proj.tech_stack || [],
+      github_link: proj.github_link,
+      live_demo: proj.live_demo,
+      category: proj.category,
+      metrics: proj.metrics || [],
+      year: proj.year,
+      brand_logo: proj.brand_logo,
+      hidden: !!proj.hidden,
+      show_on_home: proj.show_on_home !== false,
+      show_on_freelance: !!proj.show_on_freelance,
+    };
+    try {
+      if (isMongoId(proj._id)) {
+        const res = await api.put(`/projects/${proj._id}`, payload);
+        return res.data || proj;
+      }
+      const res = await api.post('/projects', payload);
+      return res.data || proj;
+    } catch {
+      return null;
+    }
+  };
+
   const handleSaveProject = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -142,29 +172,35 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
     };
 
     if (editingProjectId) {
-      const updated = projects.map((p) =>
-        p._id === editingProjectId ? ({ ...p, ...projectPayload } as ProjectItem) : p
+      const target = projects.find((p) => p._id === editingProjectId);
+      const merged = { ...target, ...projectPayload, _id: editingProjectId } as ProjectItem;
+      const saved = await syncProjectToBackend(merged);
+      const finalItem = saved || merged;
+      const updated = projects.map((p) => (p._id === editingProjectId ? finalItem : p));
+      setProjects(updated);
+      localStorage.setItem('portfolio_projects', JSON.stringify(updated));
+
+      showToast(
+        saved
+          ? `Đã cập nhật dự án "${projectForm.title}" vào Database!`
+          : `Đã cập nhật "${projectForm.title}" (localStorage)!`,
+        saved ? 'success' : 'info'
       );
-      setProjects(updated);
-      localStorage.setItem('portfolio_projects', JSON.stringify(updated));
-
-      try {
-        await api.put(`/projects/${editingProjectId}`, projectPayload).catch(() => null);
-      } catch {}
-
-      showToast(`Đã cập nhật dự án "${projectForm.title}"!`, 'success');
     } else {
-      const newId = `proj_${Date.now()}`;
-      const newProj = { _id: newId, ...projectPayload } as ProjectItem;
-      const updated = [newProj, ...projects];
+      const tempId = `proj_${Date.now()}`;
+      const newProj = { _id: tempId, ...projectPayload } as ProjectItem;
+      const saved = await syncProjectToBackend(newProj);
+      const finalItem = saved || newProj;
+      const updated = [finalItem, ...projects];
       setProjects(updated);
       localStorage.setItem('portfolio_projects', JSON.stringify(updated));
 
-      try {
-        await api.post('/projects', projectPayload).catch(() => null);
-      } catch {}
-
-      showToast(`Đã thêm mới dự án "${projectForm.title}"!`, 'success');
+      showToast(
+        saved
+          ? `Đã lưu dự án "${projectForm.title}" vào Database!`
+          : `Đã thêm "${projectForm.title}" (localStorage)!`,
+        saved ? 'success' : 'info'
+      );
     }
 
     resetForm();
@@ -175,13 +211,12 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
     if (!target) return;
 
     const nextHidden = !target.hidden;
-    const updatedList = projects.map((p) => (p._id === id ? { ...p, hidden: nextHidden } : p));
+    const nextProj = { ...target, hidden: nextHidden };
+    const saved = await syncProjectToBackend(nextProj);
+    const finalItem = saved || nextProj;
+    const updatedList = projects.map((p) => (p._id === id ? finalItem : p));
     setProjects(updatedList);
     localStorage.setItem('portfolio_projects', JSON.stringify(updatedList));
-
-    try {
-      await api.put(`/projects/${id}`, { ...target, hidden: nextHidden }).catch(() => null);
-    } catch {}
 
     showToast(
       nextHidden
@@ -200,13 +235,12 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
 
     const currentVal = field === 'show_on_home' ? target.show_on_home !== false : !!target.show_on_freelance;
     const nextVal = !currentVal;
-    const updatedList = projects.map((p) => (p._id === id ? { ...p, [field]: nextVal } : p));
+    const nextProj = { ...target, [field]: nextVal };
+    const saved = await syncProjectToBackend(nextProj);
+    const finalItem = saved || nextProj;
+    const updatedList = projects.map((p) => (p._id === id ? finalItem : p));
     setProjects(updatedList);
     localStorage.setItem('portfolio_projects', JSON.stringify(updatedList));
-
-    try {
-      await api.put(`/projects/${id}`, { ...target, [field]: nextVal }).catch(() => null);
-    } catch {}
 
     const placeName = field === 'show_on_home' ? 'Trang Chủ' : 'Trang Freelance';
     showToast(
@@ -224,18 +258,54 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
     setProjects(updated);
     localStorage.setItem('portfolio_projects', JSON.stringify(updated));
 
-    try {
+    if (isMongoId(id)) {
       await api.delete(`/projects/${id}`).catch(() => null);
-    } catch {}
+    }
 
     showToast('Đã xóa dự án thành công!', 'info');
   };
 
   const handleResetDefaultProjects = () => {
-    if (!confirm('Khôi phục danh sách 4 dự án mặc định từ ngoquoc.vercel.app?')) return;
+    if (!confirm('Khôi phục danh sách dự án mặc định?')) return;
     setProjects(defaultProjects);
     localStorage.setItem('portfolio_projects', JSON.stringify(defaultProjects));
-    showToast('Đã khôi phục 4 dự án mặc định!', 'info');
+    showToast('Đã khôi phục danh sách dự án mặc định!', 'info');
+  };
+
+  const handleSyncDefaultProjectsToDb = async () => {
+    try {
+      const existingRes = await api.get('/projects');
+      const dbProjects: ProjectItem[] = Array.isArray(existingRes.data) ? existingRes.data : [];
+      const existingKeys = new Set(
+        dbProjects.map((p) => (p.live_demo || p.title).replace(/\/$/, '').toLowerCase())
+      );
+
+      let addedCount = 0;
+      for (const proj of defaultProjects) {
+        const key = (proj.live_demo || proj.title).replace(/\/$/, '').toLowerCase();
+        if (!existingKeys.has(key)) {
+          const { _id: _omit, ...rest } = proj;
+          void _omit;
+          await api.post('/projects', rest);
+          addedCount++;
+        }
+      }
+
+      const refreshedRes = await api.get('/projects');
+      if (Array.isArray(refreshedRes.data) && refreshedRes.data.length > 0) {
+        setProjects(refreshedRes.data);
+        localStorage.setItem('portfolio_projects', JSON.stringify(refreshedRes.data));
+      }
+
+      showToast(
+        addedCount > 0
+          ? `Đã đồng bộ thêm ${addedCount} dự án vào MongoDB!`
+          : 'Database MongoDB đã có đầy đủ các dự án mặc định!',
+        'success'
+      );
+    } catch {
+      showToast('Không thể đồng bộ lên Database. Hãy kiểm tra kết nối backend & đăng nhập!', 'error');
+    }
   };
 
   const handleAddCategory = async () => {
@@ -737,11 +807,20 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
 
               <button
                 type="button"
+                onClick={handleSyncDefaultProjectsToDb}
+                className="px-4 py-2.5 rounded-full bg-surface-2 hover:bg-surface-3 border border-border text-xs font-semibold text-ink flex items-center gap-1.5 cursor-pointer transition-colors"
+              >
+                <UploadCloud className="w-3.5 h-3.5 text-pink-500" />
+                <span>Đồng bộ lên DB</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={handleResetDefaultProjects}
                 className="text-xs text-slate-500 hover:text-ink flex items-center gap-1.5 cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span>Khôi phục 4 dự án gốc</span>
+                <span>Khôi phục mặc định</span>
               </button>
             </div>
           </div>
@@ -754,10 +833,14 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
           <div>
             <h3 className="font-sans font-bold text-base text-ink flex items-center gap-2">
               <Briefcase className="w-4 h-4 text-pink-500" />
-              <span>Danh sách dự án hiển thị trên thẻ Stacking Sticky Cards ({projects.length})</span>
+              <span>Quản lý tất cả dự án ({projects.length})</span>
             </h3>
             <p className="text-xs text-ink-muted mt-0.5">
-              Kiểm soát bật/tắt toàn bộ section Dự Án Chọn Lọc (Stacking Sticky Cards) trên Trang Chủ.
+              Bật/tắt nơi hiển thị từng dự án (Trang chủ / Freelance) hoặc{' '}
+              <a href="/project" target="_blank" rel="noopener noreferrer" className="text-pink-500 hover:underline font-semibold">
+                mở trang /project
+              </a>
+              .
             </p>
           </div>
 

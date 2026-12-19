@@ -36,6 +36,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { defaultFreelanceJobs, defaultProjects } from '@/lib/defaults';
+import api from '@/lib/api';
 import type { FreelanceJob, ProjectItem } from '@/lib/types';
 
 function projectToFreelanceJob(proj: ProjectItem): FreelanceJob {
@@ -108,19 +109,30 @@ export default function FreelancePage() {
           }
         }
 
-        const existingDemos = new Set(
-          baseJobs.map((j) => (j.live_demo || '').replace(/\/$/, '').toLowerCase()).filter(Boolean)
-        );
-        const promotedFromProjects = sourceProjects
-          .filter(
-            (p) =>
-              p.hidden !== true &&
-              p.show_on_freelance === true &&
-              (!p.live_demo || !existingDemos.has(p.live_demo.replace(/\/$/, '').toLowerCase()))
-          )
-          .map(projectToFreelanceJob);
+        const mergeWithProjects = (projList: ProjectItem[]) => {
+          const existingDemos = new Set(
+            baseJobs.map((j) => (j.live_demo || '').replace(/\/$/, '').toLowerCase()).filter(Boolean)
+          );
+          const promoted = projList
+            .filter(
+              (p) =>
+                p.hidden !== true &&
+                p.show_on_freelance === true &&
+                (!p.live_demo || !existingDemos.has(p.live_demo.replace(/\/$/, '').toLowerCase()))
+            )
+            .map(projectToFreelanceJob);
+          setJobs([...promoted, ...baseJobs]);
+        };
 
-        setJobs([...promotedFromProjects, ...baseJobs]);
+        mergeWithProjects(sourceProjects);
+
+        try {
+          const res = await api.get('/projects');
+          if (Array.isArray(res.data) && res.data.length > 0) {
+            localStorage.setItem('portfolio_projects', JSON.stringify(res.data));
+            mergeWithProjects(res.data);
+          }
+        } catch {}
       } catch (e) {
         console.warn('Using default freelance jobs:', e);
       }

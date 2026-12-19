@@ -10,6 +10,7 @@ import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { defaultProfile, defaultProjects } from '@/lib/defaults';
+import api from '@/lib/api';
 import type { Profile, ProjectItem } from '@/lib/types';
 
 import { HeroCanvas } from '@/components/HeroCanvas';
@@ -23,8 +24,9 @@ export default function Home() {
   const [profile, setProfile] = useState<Profile>(defaultProfile);
 
   useEffect(() => {
-    // Hydrate from localStorage for instant customization updates
-    queueMicrotask(() => {
+    // Hydrate from localStorage first, then sync from backend MongoDB
+    const loadData = async () => {
+      await Promise.resolve();
       try {
         const cachedProfile = localStorage.getItem('portfolio_profile');
         if (cachedProfile) setProfile(JSON.parse(cachedProfile));
@@ -32,7 +34,26 @@ export default function Home() {
         const cachedProjects = localStorage.getItem('portfolio_projects');
         if (cachedProjects) setProjects(JSON.parse(cachedProjects));
       } catch {}
-    });
+
+      try {
+        const [profRes, projRes] = await Promise.allSettled([
+          api.get('/profile'),
+          api.get('/projects'),
+        ]);
+        if (profRes.status === 'fulfilled' && profRes.value.data) {
+          setProfile((prev) => ({ ...prev, ...profRes.value.data }));
+        }
+        if (
+          projRes.status === 'fulfilled' &&
+          Array.isArray(projRes.value.data) &&
+          projRes.value.data.length > 0
+        ) {
+          setProjects(projRes.value.data);
+          localStorage.setItem('portfolio_projects', JSON.stringify(projRes.value.data));
+        }
+      } catch {}
+    };
+    void loadData();
   }, []);
 
   return (
