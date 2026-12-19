@@ -64,6 +64,8 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
     github_link: '',
     metrics: '',
     hidden: false,
+    show_on_home: true,
+    show_on_freelance: false,
   });
 
   const categoriesList =
@@ -88,6 +90,8 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
       github_link: '',
       metrics: '',
       hidden: false,
+      show_on_home: true,
+      show_on_freelance: false,
     });
   };
 
@@ -104,6 +108,8 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
       github_link: p.github_link || '',
       metrics: Array.isArray(p.metrics) ? p.metrics.join(', ') : '',
       hidden: !!p.hidden,
+      show_on_home: p.show_on_home !== false,
+      show_on_freelance: !!p.show_on_freelance,
     });
     window.scrollTo({ top: 300, behavior: 'smooth' });
   };
@@ -131,6 +137,8 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
       tech_stack: techArray,
       metrics: metricsArray,
       hidden: projectForm.hidden,
+      show_on_home: projectForm.show_on_home,
+      show_on_freelance: projectForm.show_on_freelance,
     };
 
     if (editingProjectId) {
@@ -177,8 +185,34 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
 
     showToast(
       nextHidden
-        ? `Đã ẨN dự án "${target.title}" khỏi thẻ Stacking Sticky Cards trên Trang Chủ!`
-        : `Đã HIỂN THỊ dự án "${target.title}" trên thẻ Stacking Sticky Cards trên Trang Chủ!`,
+        ? `Đã ẨN dự án "${target.title}" khỏi Trang Chủ & Freelance!`
+        : `Đã HIỂN THỊ dự án "${target.title}"!`,
+      'success'
+    );
+  };
+
+  const handleToggleProjectPlacement = async (
+    id: string,
+    field: 'show_on_home' | 'show_on_freelance'
+  ) => {
+    const target = projects.find((p) => p._id === id);
+    if (!target) return;
+
+    const currentVal = field === 'show_on_home' ? target.show_on_home !== false : !!target.show_on_freelance;
+    const nextVal = !currentVal;
+    const updatedList = projects.map((p) => (p._id === id ? { ...p, [field]: nextVal } : p));
+    setProjects(updatedList);
+    localStorage.setItem('portfolio_projects', JSON.stringify(updatedList));
+
+    try {
+      await api.put(`/projects/${id}`, { ...target, [field]: nextVal }).catch(() => null);
+    } catch {}
+
+    const placeName = field === 'show_on_home' ? 'Trang Chủ' : 'Trang Freelance';
+    showToast(
+      nextVal
+        ? `Đã BẬT hiển thị "${target.title}" trên ${placeName}!`
+        : `Đã TẮT hiển thị "${target.title}" trên ${placeName}!`,
       'success'
     );
   };
@@ -661,15 +695,37 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
           </div>
 
           <div className="md:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <label className="flex items-center gap-2 cursor-pointer text-xs font-mono text-ink select-none">
-              <input
-                type="checkbox"
-                checked={!projectForm.hidden}
-                onChange={(e) => setProjectForm({ ...projectForm, hidden: !e.target.checked })}
-                className="w-4 h-4 rounded text-pink-500 focus:ring-pink-500 cursor-pointer"
-              />
-              <span>Hiển thị dự án này trên thẻ Stacking Sticky Cards (Trang Chủ)</span>
-            </label>
+            <div className="flex flex-wrap items-center gap-4">
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-mono text-ink select-none">
+                <input
+                  type="checkbox"
+                  checked={projectForm.show_on_home}
+                  onChange={(e) => setProjectForm({ ...projectForm, show_on_home: e.target.checked })}
+                  className="w-4 h-4 rounded text-emerald-500 focus:ring-emerald-500 cursor-pointer"
+                />
+                <span>Hiển thị trên Trang Chủ</span>
+              </label>
+
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-mono text-ink select-none">
+                <input
+                  type="checkbox"
+                  checked={projectForm.show_on_freelance}
+                  onChange={(e) => setProjectForm({ ...projectForm, show_on_freelance: e.target.checked })}
+                  className="w-4 h-4 rounded text-pink-500 focus:ring-pink-500 cursor-pointer"
+                />
+                <span>Hiển thị trên Freelance</span>
+              </label>
+
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-mono text-ink-muted select-none">
+                <input
+                  type="checkbox"
+                  checked={projectForm.hidden}
+                  onChange={(e) => setProjectForm({ ...projectForm, hidden: e.target.checked })}
+                  className="w-4 h-4 rounded text-rose-500 focus:ring-rose-500 cursor-pointer"
+                />
+                <span>Ẩn hoàn toàn</span>
+              </label>
+            </div>
 
             <div className="flex items-center gap-3">
               <button
@@ -826,7 +882,31 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => handleToggleProjectPlacement(p._id || String(idx), 'show_on_home')}
+                    className={`px-2 py-1 rounded-lg text-[10px] font-mono font-semibold transition-colors cursor-pointer border ${
+                      p.show_on_home !== false
+                        ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border-emerald-500/30'
+                        : 'text-slate-400 bg-surface-2 border-border'
+                    }`}
+                    title="Bật/tắt hiển thị trên Trang Chủ"
+                  >
+                    Trang chủ
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleProjectPlacement(p._id || String(idx), 'show_on_freelance')}
+                    className={`px-2 py-1 rounded-lg text-[10px] font-mono font-semibold transition-colors cursor-pointer border ${
+                      p.show_on_freelance
+                        ? 'text-pink-600 dark:text-pink-300 bg-pink-500/10 border-pink-500/30'
+                        : 'text-slate-400 bg-surface-2 border-border'
+                    }`}
+                    title="Bật/tắt hiển thị trên trang Freelance"
+                  >
+                    Freelance
+                  </button>
                   <button
                     type="button"
                     onClick={() => handleToggleProjectHidden(p._id || String(idx))}
@@ -837,8 +917,8 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({
                     }`}
                     title={
                       p.hidden
-                        ? 'Dự án đang ẩn. Bấm để hiển thị trên Trang Chủ'
-                        : 'Dự án đang hiển thị. Bấm để ẩn khỏi Trang Chủ'
+                        ? 'Dự án đang ẩn. Bấm để hiển thị'
+                        : 'Dự án đang hiển thị. Bấm để ẩn'
                     }
                   >
                     {p.hidden ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

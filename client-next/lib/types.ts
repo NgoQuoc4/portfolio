@@ -70,6 +70,8 @@ export interface ProjectItem {
   year?: string;
   brand_logo?: string;
   hidden?: boolean;
+  show_on_home?: boolean;
+  show_on_freelance?: boolean;
 }
 
 export interface Message {

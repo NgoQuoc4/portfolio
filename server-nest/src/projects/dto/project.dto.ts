@@ -47,6 +47,14 @@ export class CreateProjectDto {
   @IsOptional()
   @IsBoolean()
   hidden?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  show_on_home?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  show_on_freelance?: boolean;
 }
 
 export class UpdateProjectDto {
@@ -99,4 +107,12 @@ export class UpdateProjectDto {
   @IsOptional()
   @IsBoolean()
   hidden?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  show_on_home?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  show_on_freelance?: boolean;
 }

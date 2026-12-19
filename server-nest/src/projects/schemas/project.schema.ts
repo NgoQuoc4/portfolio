@@ -40,6 +40,12 @@ export class Project {
 
   @Prop({ default: false })
   hidden: boolean;
+
+  @Prop({ default: true })
+  show_on_home: boolean;
+
+  @Prop({ default: false })
+  show_on_freelance: boolean;
 }
 
 export const ProjectSchema = SchemaFactory.createForClass(Project);

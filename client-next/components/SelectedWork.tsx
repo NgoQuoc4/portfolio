@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { ExternalLink, CheckCircle2 } from 'lucide-react';
+import Link from 'next/link';
+import { ExternalLink, CheckCircle2, ArrowRight } from 'lucide-react';
 import type { ProjectItem } from '@/lib/types';
 import { defaultProjects } from '@/lib/defaults';
 
@@ -22,7 +23,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
   sectionHeadline = 'Các sản phẩm đã phát triển',
 }) => {
   const rawProjects = projects.length > 0 ? projects : defaultProjects;
-  const displayProjects = rawProjects.filter((p) => p.hidden !== true);
+  const displayProjects = rawProjects.filter((p) => p.hidden !== true && p.show_on_home !== false);
   const [selectedFilter, setSelectedFilter] = useState('Tất cả');
 
   // Dynamically derive category filter tabs
@@ -57,7 +58,8 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
           </h2>
 
           {/* Filter Pills */}
-          <div role="group" aria-label="Bộ lọc danh mục dự án" className="flex flex-wrap items-center gap-2 mt-2.5 sm:mt-3">
+          <div role="group" aria-label="Bộ lọc danh mục dự án" className="flex flex-wrap items-center justify-between gap-2 mt-2.5 sm:mt-3">
+            <div className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -74,6 +76,14 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
                 {cat}
               </button>
             ))}
+            </div>
+            <Link
+              href="/project"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-pink-600 dark:text-pink-400 hover:underline font-semibold"
+            >
+              <span>Tất cả dự án</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </div>

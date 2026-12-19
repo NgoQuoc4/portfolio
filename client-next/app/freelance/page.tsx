@@ -35,8 +35,27 @@ import {
   Camera,
   ShieldAlert,
 } from 'lucide-react';
-import { defaultFreelanceJobs } from '@/lib/defaults';
-import type { FreelanceJob } from '@/lib/types';
+import { defaultFreelanceJobs, defaultProjects } from '@/lib/defaults';
+import type { FreelanceJob, ProjectItem } from '@/lib/types';
+
+function projectToFreelanceJob(proj: ProjectItem): FreelanceJob {
+  return {
+    _id: `proj-${proj._id || proj.title}`,
+    title: proj.title,
+    client_name: proj.brand_logo || proj.title,
+    role: 'Full Stack Web Developer',
+    timeline: proj.year || '2026',
+    category: proj.category || 'Web App',
+    scope: proj.description,
+    deliverables: proj.metrics && proj.metrics.length > 0 ? proj.metrics : [proj.description],
+    tech_stack: proj.tech_stack || [],
+    metrics: (proj.metrics && proj.metrics[0]) || 'Triển khai thực tế & tối ưu trải nghiệm người dùng.',
+    image_url: proj.image_url,
+    live_demo: proj.live_demo,
+    status: 'completed',
+    featured: true,
+  };
+}
 
 export default function FreelancePage() {
   const [jobs, setJobs] = useState<FreelanceJob[]>(defaultFreelanceJobs);
@@ -71,13 +90,37 @@ export default function FreelancePage() {
           }
         }
 
+        let baseJobs = defaultFreelanceJobs;
         const local = localStorage.getItem('portfolio_freelance_jobs');
         if (local) {
           const parsed = JSON.parse(local);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            setJobs(parsed);
+            baseJobs = parsed;
           }
         }
+
+        let sourceProjects = defaultProjects;
+        const localProjects = localStorage.getItem('portfolio_projects');
+        if (localProjects) {
+          const parsedProj = JSON.parse(localProjects);
+          if (Array.isArray(parsedProj) && parsedProj.length > 0) {
+            sourceProjects = parsedProj;
+          }
+        }
+
+        const existingDemos = new Set(
+          baseJobs.map((j) => (j.live_demo || '').replace(/\/$/, '').toLowerCase()).filter(Boolean)
+        );
+        const promotedFromProjects = sourceProjects
+          .filter(
+            (p) =>
+              p.hidden !== true &&
+              p.show_on_freelance === true &&
+              (!p.live_demo || !existingDemos.has(p.live_demo.replace(/\/$/, '').toLowerCase()))
+          )
+          .map(projectToFreelanceJob);
+
+        setJobs([...promotedFromProjects, ...baseJobs]);
       } catch (e) {
         console.warn('Using default freelance jobs:', e);
       }
