@@ -51,10 +51,6 @@ export const FreelanceTab: React.FC<FreelanceTabProps> = ({
     metrics: '',
     image_url: '',
     live_demo: '',
-    testimonial_quote: '',
-    testimonial_author: '',
-    testimonial_role: '',
-    testimonial_rating: 5,
   });
 
   const resetForm = () => {
@@ -71,10 +67,6 @@ export const FreelanceTab: React.FC<FreelanceTabProps> = ({
       metrics: '',
       image_url: '',
       live_demo: '',
-      testimonial_quote: '',
-      testimonial_author: '',
-      testimonial_role: '',
-      testimonial_rating: 5,
     });
   };
 
@@ -92,10 +84,6 @@ export const FreelanceTab: React.FC<FreelanceTabProps> = ({
       metrics: job.metrics || '',
       image_url: job.image_url || '',
       live_demo: job.live_demo || '',
-      testimonial_quote: job.testimonial?.quote || '',
-      testimonial_author: job.testimonial?.author || '',
-      testimonial_role: job.testimonial?.author_role || '',
-      testimonial_rating: job.testimonial?.rating || 5,
     });
     window.scrollTo({ top: 300, behavior: 'smooth' });
   };
@@ -111,15 +99,6 @@ export const FreelanceTab: React.FC<FreelanceTabProps> = ({
       .map((s) => s.trim())
       .filter(Boolean);
 
-    const testimonial = jobForm.testimonial_quote.trim()
-      ? {
-          quote: jobForm.testimonial_quote,
-          author: jobForm.testimonial_author || 'Khách hàng',
-          author_role: jobForm.testimonial_role || '',
-          rating: Number(jobForm.testimonial_rating) || 5,
-        }
-      : undefined;
-
     if (editingJobId) {
       const updated = freelanceJobs.map((j) => {
         if (j._id === editingJobId) {
@@ -128,7 +107,6 @@ export const FreelanceTab: React.FC<FreelanceTabProps> = ({
             ...jobForm,
             deliverables: deliverablesArray,
             tech_stack: techStackArray,
-            testimonial,
           };
         }
         return j;
@@ -143,7 +121,6 @@ export const FreelanceTab: React.FC<FreelanceTabProps> = ({
         ...jobForm,
         deliverables: deliverablesArray,
         tech_stack: techStackArray,
-        testimonial,
         status: 'completed',
       };
       const updated = [newJob, ...freelanceJobs];
@@ -337,59 +314,6 @@ export const FreelanceTab: React.FC<FreelanceTabProps> = ({
           </div>
 
           {/* Testimonial Section */}
-          <div className="md:col-span-2 p-4 rounded-2xl bg-surface-2 border border-border space-y-3">
-            <span className="text-xs font-bold text-ink uppercase tracking-wider font-mono flex items-center gap-1.5">
-              <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-              <span>Đánh giá &amp; Phản hồi từ khách hàng (Testimonial)</span>
-            </span>
-
-            <div>
-              <label className="block text-[11px] font-mono text-slate-500 mb-1">Nội dung lời khen / trích dẫn</label>
-              <textarea
-                rows={2}
-                value={jobForm.testimonial_quote}
-                onChange={(e) => setJobForm({ ...jobForm, testimonial_quote: e.target.value })}
-                placeholder="Ví dụ: Quốc làm việc rất chuẩn chỉ, tốc độ hoàn thành nhanh ngoài mong đợi và kiến trúc cực kỳ sạch..."
-                className="w-full px-3 py-2 rounded-xl bg-surface-1 border border-border text-xs text-ink focus:border-pink-500 focus:outline-none resize-none"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label className="block text-[11px] font-mono text-slate-500 mb-1">Họ tên người đánh giá</label>
-                <input
-                  type="text"
-                  value={jobForm.testimonial_author}
-                  onChange={(e) => setJobForm({ ...jobForm, testimonial_author: e.target.value })}
-                  placeholder="Nguyễn Văn A"
-                  className="w-full px-3 py-2 rounded-xl bg-surface-1 border border-border text-xs text-ink focus:border-pink-500 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-mono text-slate-500 mb-1">Chức vụ / Công ty</label>
-                <input
-                  type="text"
-                  value={jobForm.testimonial_role}
-                  onChange={(e) => setJobForm({ ...jobForm, testimonial_role: e.target.value })}
-                  placeholder="Founder &amp; CEO, Sakia Edu"
-                  className="w-full px-3 py-2 rounded-xl bg-surface-1 border border-border text-xs text-ink focus:border-pink-500 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-mono text-slate-500 mb-1">Số sao đánh giá (1 - 5)</label>
-                <select
-                  value={jobForm.testimonial_rating}
-                  onChange={(e) => setJobForm({ ...jobForm, testimonial_rating: Number(e.target.value) })}
-                  className="w-full px-3 py-2 rounded-xl bg-surface-1 border border-border text-xs text-ink focus:border-pink-500 focus:outline-none"
-                >
-                  <option value={5}>⭐⭐⭐⭐⭐ (5 sao - Xuất sắc)</option>
-                  <option value={4}>⭐⭐⭐⭐ (4 sao - Rất tốt)</option>
-                  <option value={3}>⭐⭐⭐ (3 sao - Tốt)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
           {/* Job Photo Upload */}
           <div className="md:col-span-2">
             <div className="flex items-center justify-between mb-1">
@@ -557,16 +481,6 @@ export const FreelanceTab: React.FC<FreelanceTabProps> = ({
                   <p className="text-xs text-ink-muted mt-0.5 truncate">
                     Khách hàng: <span className="font-semibold text-ink">{job.client_name}</span>
                   </p>
-                  {job.testimonial && (
-                    <div className="flex items-center gap-1 mt-2 text-amber-400">
-                      {[...Array(job.testimonial.rating || 5)].map((_, sIdx) => (
-                        <Star key={sIdx} className="w-3 h-3 fill-amber-400" />
-                      ))}
-                      <span className="text-[10px] font-mono text-ink-muted ml-1 truncate">
-                        &quot;{job.testimonial.quote.slice(0, 45)}...&quot;
-                      </span>
-                    </div>
-                  )}
                 </div>
               </div>
 

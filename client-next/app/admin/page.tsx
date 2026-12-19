@@ -378,9 +378,9 @@ function AdminDashboardContent() {
       title: 'Trang Freelance',
       path: '/freelance',
       badge: '/freelance',
-      description: 'Cấu hình case studies, dự án khách hàng và đánh giá 5⭐',
+      description: 'Cấu hình case studies và dự án khách hàng',
       items: [
-        { id: 'freelance', label: 'Jobs Freelance & Đánh giá', icon: Award, count: freelanceJobs.length, badge: '5⭐', pageId: 'freelance', pageName: 'Trang Freelance', pagePath: '/freelance', desc: 'Dự án khách hàng, deliverables, metrics và đánh giá 5⭐' },
+        { id: 'freelance', label: 'Jobs Freelance', icon: Award, count: freelanceJobs.length, pageId: 'freelance', pageName: 'Trang Freelance', pagePath: '/freelance', desc: 'Dự án khách hàng, deliverables và metrics' },
       ],
     },
     {

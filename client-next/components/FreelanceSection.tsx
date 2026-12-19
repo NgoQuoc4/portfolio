@@ -260,27 +260,6 @@ export const FreelanceSection: React.FC<FreelanceSectionProps> = ({
                   )}
                 </div>
               </div>
-
-              {/* Client Testimonial Box */}
-              {currentJob.testimonial && (
-                <div className="p-4 rounded-2xl bg-surface-2 border border-border relative">
-                  <div className="flex items-center gap-1 mb-1 text-amber-400">
-                    {[...Array(currentJob.testimonial.rating || 5)].map((_, sIdx) => (
-                      <Star key={sIdx} className="w-3.5 h-3.5 fill-amber-400" />
-                    ))}
-                    <span className="text-[11px] font-mono font-bold text-ink ml-1.5">5.0</span>
-                  </div>
-                  <p className="text-xs text-ink italic leading-relaxed mb-2">
-                    &ldquo;{currentJob.testimonial.quote}&rdquo;
-                  </p>
-                  <p className="text-xs font-bold text-ink">
-                    {currentJob.testimonial.author}
-                    {currentJob.testimonial.author_role && (
-                      <span className="text-ink-subtle font-normal"> · {currentJob.testimonial.author_role}</span>
-                    )}
-                  </p>
-                </div>
-              )}
             </div>
           </div>
 

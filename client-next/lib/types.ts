@@ -94,12 +94,6 @@ export interface FreelanceJob {
   deliverables: string[];
   tech_stack: string[];
   metrics: string;
-  testimonial?: {
-    quote: string;
-    author: string;
-    author_role?: string;
-    rating: number;
-  };
   image_url?: string;
   live_demo?: string;
   status?: 'completed' | 'ongoing';

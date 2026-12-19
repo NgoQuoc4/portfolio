@@ -495,43 +495,6 @@ export default function FreelancePage() {
                       </div>
                     )}
                   </div>
-
-                  {/* Testimonial Box */}
-                  {job.testimonial && (
-                    <div className="pt-5 border-t border-border mt-2">
-                      <div className="bg-surface-2/80 rounded-2xl p-4 border border-border relative">
-                        <Quote className="w-6 h-6 text-pink-500/20 absolute right-3 top-3 pointer-events-none" />
-                        
-                        {/* 5 Stars */}
-                        <div className="flex items-center gap-1 mb-2">
-                          {[...Array(job.testimonial.rating || 5)].map((_, sIdx) => (
-                            <Star key={sIdx} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                          ))}
-                          <span className="text-[11px] font-mono font-bold text-ink ml-1.5">5.0 / 5.0</span>
-                        </div>
-
-                        <p className="text-xs text-ink italic leading-relaxed mb-3">
-                          &ldquo;{job.testimonial.quote}&rdquo;
-                        </p>
-
-                        <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-pink-500/20 text-pink-500 flex items-center justify-center text-[10px] font-bold">
-                            {job.testimonial.author.charAt(0)}
-                          </div>
-                          <div>
-                            <p className="text-xs font-bold text-ink leading-tight">
-                              {job.testimonial.author}
-                            </p>
-                            {job.testimonial.author_role && (
-                              <p className="text-[10px] text-ink-subtle leading-tight mt-0.5">
-                                {job.testimonial.author_role}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
                 </div>
               </div>
             </article>
