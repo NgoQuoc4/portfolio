@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Sparkles, Zap, MapPin } from 'lucide-react';
+import { Cute3DBot } from './Cute3DBot';
 import type { BrandItem } from '@/lib/types';
 import { defaultProfile } from '@/lib/defaults';
 
@@ -52,7 +52,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   brands = defaultBrands,
   avatarUrl = 'https://res.cloudinary.com/dguad3xyf/image/upload/v1776242078/MeUJ0ogEM8MjZvYWfSb9_665822b791856_cvtpl_yljpfv.jpg',
 }) => {
-  const displayBrands = brands && brands.length > 0 ? brands : defaultBrands;
+  void brands;
   return (
     <section id="about" className="snap-start relative min-h-[100dvh] md:h-dvh flex flex-col justify-center py-10 md:py-0 bg-surface-1 overflow-x-hidden md:overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 w-full">
@@ -139,100 +139,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Bento Grid (Portrait + Highlights + Tech Logos) */}
-          <div className="space-y-3 sm:space-y-3.5">
-            {/* Top Bento Row: Portrait Card + 2 Stat Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-3.5">
-              {/* Portrait / Identity Bento Card */}
-              <div className="sm:col-span-7 relative rounded-2xl overflow-hidden bg-surface-2 border border-border shadow-sm min-h-[170px] sm:min-h-[185px] group">
-                <Image
-                  src={avatarUrl}
-                  alt={`Chân dung ${name}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 35vw"
-                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="font-mono text-[10px] text-white font-semibold">
-                    Open to Work
-                  </span>
-                </div>
-                <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
-                  <p className="font-sans font-bold text-sm sm:text-base leading-tight">
-                    {name}
-                  </p>
-                  <p className="font-mono text-[10px] text-white/80 flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-pink-400 shrink-0" />
-                    <span className="truncate">{location}</span>
-                  </p>
-                </div>
-              </div>
-
-              {/* Right 2 Stat Bento Cards */}
-              <div className="sm:col-span-5 grid grid-cols-2 sm:grid-cols-1 gap-3 sm:gap-3.5">
-                <div className="rounded-2xl bg-surface-2 border border-border p-3.5 sm:p-4 flex flex-col justify-between hover:border-pink-500/40 transition-colors">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">
-                      Kinh nghiệm
-                    </span>
-                    <Sparkles className="w-3.5 h-3.5 text-pink-500" />
-                  </div>
-                  <div className="mt-2">
-                    <p className="font-sans font-black text-2xl text-ink leading-none">
-                      3+ <span className="text-sm font-bold text-pink-500">Năm</span>
-                    </p>
-                    <p className="text-[11px] text-ink-muted mt-1">
-                      Full Stack &amp; E-Commerce
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl bg-surface-2 border border-border p-3.5 sm:p-4 flex flex-col justify-between hover:border-pink-500/40 transition-colors">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">
-                      Hiệu năng
-                    </span>
-                    <Zap className="w-3.5 h-3.5 text-emerald-500" />
-                  </div>
-                  <div className="mt-2">
-                    <p className="font-sans font-black text-2xl text-ink leading-none">
-                      95+ <span className="text-sm font-bold text-emerald-500">Pts</span>
-                    </p>
-                    <p className="text-[11px] text-ink-muted mt-1">
-                      Lighthouse &amp; Web Vitals
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Bento Card: Tech Logos Grid */}
-            <div className="rounded-2xl bg-surface-2/60 border border-border p-3.5 sm:p-4">
-              <p className="font-mono text-[10px] text-ink-muted uppercase tracking-wider mb-2.5 font-bold">
-                Công nghệ &amp; Nền tảng chuyên môn
-              </p>
-              <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
-                {displayBrands.map((b) => (
-                  <div
-                    key={b.name}
-                    className="group flex items-center gap-2 px-2.5 py-2 rounded-xl bg-surface-1 border border-border hover:border-pink-500 transition-all duration-200 hover:-translate-y-0.5 shadow-2xs"
-                  >
-                    <Image
-                      src={b.logo_url}
-                      alt={b.name}
-                      width={22}
-                      height={22}
-                      className="object-contain shrink-0 transition-transform duration-200 group-hover:scale-110"
-                    />
-                    <span className="font-mono text-[11px] text-ink font-semibold truncate">
-                      {b.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+          {/* Right Column: Interactive Cute 3D Model */}
+          <div className="w-full flex items-center justify-center">
+            <Cute3DBot />
           </div>
         </motion.div>
       </div>
