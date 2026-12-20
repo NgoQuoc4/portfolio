@@ -181,7 +181,7 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
             </div>
             <div className="p-3 space-y-1 font-mono text-[11px]">
               <p className="text-ink-muted"><span className="text-pink-700 dark:text-pink-400 font-bold">~ $</span> whoami</p>
-              <p className="text-ink font-semibold">Lập trình viên Full Stack &amp; Front End</p>
+              <p className="text-ink font-semibold">{titleRole}</p>
               <p className="text-ink-muted mt-0.5"><span className="text-pink-700 dark:text-pink-400 font-bold">~ $</span> chuyen_mon</p>
               <p className="text-ink">ReactJS, NextJS, NestJS &amp; TypeScript</p>
               <p className="text-ink-muted mt-0.5">
