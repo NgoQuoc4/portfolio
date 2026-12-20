@@ -32,8 +32,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   about1 = "Là một nhà phát triển Full Stack tận tâm, luôn cam kết mang lại kết quả tốt nhất, tôi sở hữu kỹ năng nâng cao trong việc triển khai các công nghệ tiên tiến như ReactJS, NextJS, NestJS, ExpressJS. Tôi chuyên xây dựng các sản phẩm chất lượng cao, hướng đến người dùng và chuyển đổi các thiết kế thành trải nghiệm kỹ thuật số liền mạch.",
   about2 = "Ngoài Full Stack, tôi còn có chuyên môn vững chắc về Vanilla JavaScript, Liquid (Shopify) và Handlebars (BigCommerce), cho phép tôi phát triển và tùy chỉnh các nền tảng thương mại điện tử một cách hiệu quả, tối ưu hóa hiệu suất và tạo ra các giải pháp front-end linh hoạt, có khả năng mở rộng.",
   brands = defaultBrands,
-  avatarUrl = "https://res.cloudinary.com/dguad3xyf/image/upload/v1776242078/MeUJ0ogEM8MjZvYWfSb9_665822b791856_cvtpl_yljpfv.jpg",
+  avatarUrl = "/images/dev-portrait.jpg",
 }) => {
+  void avatarUrl;
   const displayBrands = brands && brands.length > 0 ? brands : defaultBrands;
 
   return (
@@ -114,7 +115,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             {/* Bento 1: Portrait Card */}
             <div className="sm:col-span-7 relative rounded-3xl overflow-hidden bg-surface-2 border border-border shadow-float min-h-[190px] sm:min-h-[210px] group">
               <Image
-                src={avatarUrl}
+                src="/images/dev-portrait.jpg"
                 alt={`Chân dung ${name}`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 35vw"
