@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Code2, Cpu, MapPin, Sparkles, Zap } from 'lucide-react';
-import type { BrandItem } from '@/lib/types';
-import { defaultProfile } from '@/lib/defaults';
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Cpu, MapPin, Sparkles, Zap } from "lucide-react";
+import type { BrandItem } from "@/lib/types";
+import { defaultProfile } from "@/lib/defaults";
 
 interface AboutSectionProps {
   name?: string;
@@ -24,33 +24,15 @@ interface AboutSectionProps {
 const defaultBrands: BrandItem[] = defaultProfile.brand_logos ?? [];
 
 export const AboutSection: React.FC<AboutSectionProps> = ({
-  name = 'Ngô Chí Quốc',
-  title = 'Lập trình viên Full Stack & Front End',
-  location = 'Hồ Chí Minh, Việt Nam',
-  aboutSubtitle = 'Về Lập Trình Viên',
-  aboutHeadline = 'Kỹ thuật chuẩn xác, tập trung vào trải nghiệm thực tế.',
-  about1 = 'Là một nhà phát triển Full Stack tận tâm, luôn cam kết mang lại kết quả tốt nhất, tôi sở hữu kỹ năng nâng cao trong việc triển khai các công nghệ tiên tiến như ReactJS, NextJS, NestJS, ExpressJS. Tôi chuyên xây dựng các sản phẩm chất lượng cao, hướng đến người dùng và chuyển đổi các thiết kế thành trải nghiệm kỹ thuật số liền mạch.',
-  about2 = 'Ngoài Full Stack, tôi còn có chuyên môn vững chắc về Vanilla JavaScript, Liquid (Shopify) và Handlebars (BigCommerce), cho phép tôi phát triển và tùy chỉnh các nền tảng thương mại điện tử một cách hiệu quả, tối ưu hóa hiệu suất và tạo ra các giải pháp front-end linh hoạt, có khả năng mở rộng.',
-  skills = [
-    'ReactJS',
-    'NextJS',
-    'TypeScript',
-    'NestJS',
-    'NodeJS',
-    'ExpressJS',
-    'Prisma ORM',
-    'MongoDB',
-    'MySQL',
-    'TailwindCSS',
-    'Redux Toolkit',
-    'TanStack React Query',
-    'Ant Design',
-    'Zod',
-    'JWT',
-    'RESTful APIs',
-  ],
+  name = "Ngô Chí Quốc",
+  title = "Lập trình viên Full Stack & Front End",
+  location = "Hồ Chí Minh, Việt Nam",
+  aboutSubtitle = "Về Lập Trình Viên",
+  aboutHeadline = "Kỹ thuật chuẩn xác, tập trung vào trải nghiệm thực tế.",
+  about1 = "Là một nhà phát triển Full Stack tận tâm, luôn cam kết mang lại kết quả tốt nhất, tôi sở hữu kỹ năng nâng cao trong việc triển khai các công nghệ tiên tiến như ReactJS, NextJS, NestJS, ExpressJS. Tôi chuyên xây dựng các sản phẩm chất lượng cao, hướng đến người dùng và chuyển đổi các thiết kế thành trải nghiệm kỹ thuật số liền mạch.",
+  about2 = "Ngoài Full Stack, tôi còn có chuyên môn vững chắc về Vanilla JavaScript, Liquid (Shopify) và Handlebars (BigCommerce), cho phép tôi phát triển và tùy chỉnh các nền tảng thương mại điện tử một cách hiệu quả, tối ưu hóa hiệu suất và tạo ra các giải pháp front-end linh hoạt, có khả năng mở rộng.",
   brands = defaultBrands,
-  avatarUrl = 'https://res.cloudinary.com/dguad3xyf/image/upload/v1776242078/MeUJ0ogEM8MjZvYWfSb9_665822b791856_cvtpl_yljpfv.jpg',
+  avatarUrl = "https://res.cloudinary.com/dguad3xyf/image/upload/v1776242078/MeUJ0ogEM8MjZvYWfSb9_665822b791856_cvtpl_yljpfv.jpg",
 }) => {
   const displayBrands = brands && brands.length > 0 ? brands : defaultBrands;
 
@@ -70,8 +52,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: 'easeOut' }}
-          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          viewport={{ once: true, margin: "-60px" }}
         >
           {/* Left Column (5 cols): Editorial Bio & CTA */}
           <div className="lg:col-span-5 space-y-5">
@@ -82,13 +64,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
             <h2 className="font-sans font-bold text-2xl sm:text-3xl xl:text-4xl text-ink tracking-tight leading-[1.18]">
               {aboutHeadline &&
-              aboutHeadline !== 'Kỹ thuật chuẩn xác, tập trung vào trải nghiệm thực tế.' ? (
+              aboutHeadline !==
+                "Kỹ thuật chuẩn xác, tập trung vào trải nghiệm thực tế." ? (
                 <span>{aboutHeadline}</span>
               ) : (
                 <>
                   Kỹ thuật chuẩn xác,
                   <br />
-                  tập trung vào{' '}
+                  tập trung vào{" "}
                   <span className="bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
                     trải nghiệm thực tế
                   </span>
@@ -169,7 +152,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 </div>
                 <div className="mt-2">
                   <p className="font-sans font-black text-2xl sm:text-3xl text-ink leading-none">
-                    3+ <span className="text-sm font-bold text-pink-500">Năm</span>
+                    2{" "}
+                    <span className="text-sm font-bold text-pink-500">Năm</span>
                   </p>
                   <p className="text-[11px] text-ink-muted mt-1">
                     Full Stack &amp; E-Commerce
@@ -186,7 +170,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 </div>
                 <div className="mt-2">
                   <p className="font-sans font-black text-2xl sm:text-3xl text-ink leading-none">
-                    95+ <span className="text-sm font-bold text-emerald-500">Pts</span>
+                    95+{" "}
+                    <span className="text-sm font-bold text-emerald-500">
+                      Pts
+                    </span>
                   </p>
                   <p className="text-[11px] text-ink-muted mt-1">
                     Lighthouse &amp; Web Vitals
@@ -195,48 +182,28 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               </div>
             </div>
 
-            {/* Bento 3: Core Skills Card */}
-            <div className="sm:col-span-6 rounded-3xl bg-surface-2/75 border border-border p-4 flex flex-col justify-between shadow-sm">
-              <div className="flex items-center justify-between mb-2.5">
-                <span className="font-mono text-[10px] text-ink-muted uppercase tracking-wider font-bold">
-                  Kỹ năng cốt lõi
-                </span>
-                <Code2 className="w-3.5 h-3.5 text-pink-500" />
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {skills.slice(0, 12).map((s) => (
-                  <span
-                    key={s}
-                    className="font-mono text-[10px] sm:text-[11px] text-ink bg-surface-1 border border-border px-2.5 py-1 rounded-full font-medium hover:border-pink-500 hover:text-pink-500 transition-colors"
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Bento 4: Tech Platforms Card */}
-            <div className="sm:col-span-6 rounded-3xl bg-surface-2/75 border border-border p-4 flex flex-col justify-between shadow-sm">
-              <div className="flex items-center justify-between mb-2.5">
+            {/* Bento 3: Tech Platforms Card (Full Width) */}
+            <div className="sm:col-span-12 rounded-3xl bg-surface-2/75 border border-border p-4 flex flex-col justify-between shadow-sm">
+              <div className="flex items-center justify-between mb-3">
                 <span className="font-mono text-[10px] text-ink-muted uppercase tracking-wider font-bold">
                   Nền tảng chuyên môn
                 </span>
                 <Cpu className="w-3.5 h-3.5 text-purple-500" />
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-2.5">
                 {displayBrands.slice(0, 9).map((b) => (
                   <div
                     key={b.name}
-                    className="group flex flex-col items-center justify-center p-2 rounded-xl bg-surface-1 border border-border hover:border-pink-500 transition-all duration-200 hover:-translate-y-0.5"
+                    className="group flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-surface-1 border border-border hover:border-pink-500 transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <Image
                       src={b.logo_url}
                       alt={b.name}
                       width={20}
                       height={20}
-                      className="object-contain transition-transform duration-200 group-hover:scale-110 mb-1"
+                      className="object-contain shrink-0 transition-transform duration-200 group-hover:scale-110"
                     />
-                    <span className="font-mono text-[10px] text-ink font-semibold truncate max-w-full">
+                    <span className="font-mono text-[11px] text-ink font-semibold truncate">
                       {b.name}
                     </span>
                   </div>
