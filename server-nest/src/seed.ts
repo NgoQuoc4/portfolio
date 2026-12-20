@@ -10,8 +10,7 @@ const seedProjects = [
     title: 'Spool (Threads Clone)',
     description:
       'Nền tảng mạng xã hội kết nối cộng đồng theo thời gian thực lấy cảm hứng từ Meta Threads: bảng tin, trò chuyện trực tiếp qua Socket.IO, phát video HLS và tích hợp AI.',
-    image_url:
-      'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80',
+    image_url: '/images/spool-banner.jpg',
     tech_stack: ['React 19', 'TypeScript', 'Vite', 'Zustand', 'TanStack Query', 'Socket.IO', 'Express', 'Prisma', 'MongoDB'],
     category: '0 → 1',
     year: '2026',
