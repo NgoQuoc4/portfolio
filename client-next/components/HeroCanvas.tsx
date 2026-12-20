@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Lightbulb, Folder, Sparkles } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { Lightbulb, Folder, Sparkles } from "lucide-react";
 
 interface HeroCanvasProps {
   profileName?: string;
@@ -16,12 +16,12 @@ interface HeroCanvasProps {
 }
 
 export const HeroCanvas: React.FC<HeroCanvasProps> = ({
-  profileName = 'Ngô Chí Quốc',
-  avatarUrl = 'https://res.cloudinary.com/dguad3xyf/image/upload/v1776242078/MeUJ0ogEM8MjZvYWfSb9_665822b791856_cvtpl_yljpfv.jpg',
-  headline = 'Tôi biến sự mơ hồ thành định hướng sản phẩm rõ ràng & tạo ra giá trị với AI.',
+  profileName = "Ngô Chí Quốc",
+  avatarUrl = "https://res.cloudinary.com/dguad3xyf/image/upload/v1776242078/MeUJ0ogEM8MjZvYWfSb9_665822b791856_cvtpl_yljpfv.jpg",
+  headline = "Tôi biến sự mơ hồ thành định hướng sản phẩm rõ ràng & tạo ra giá trị với AI.",
   subIntro,
-  statusText = 'Sẵn sàng hợp tác cho các dự án & cơ hội mới',
-  titleRole = 'Lập trình viên Full Stack & Front End',
+  statusText = "Sẵn sàng hợp tác cho các dự án & cơ hội mới",
+  titleRole = "Lập trình viên Full Stack",
 }) => {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isFolderOpen, setIsFolderOpen] = useState(false);
@@ -29,10 +29,10 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
   // Restore dark mode preference on mount
   useEffect(() => {
     queueMicrotask(() => {
-      const saved = localStorage.getItem('dark-mode');
-      if (saved === 'true') {
+      const saved = localStorage.getItem("dark-mode");
+      if (saved === "true") {
         setIsDarkMode(true);
-        document.body.classList.add('dark-mode');
+        document.body.classList.add("dark-mode");
       }
     });
   }, []);
@@ -41,21 +41,24 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
     setIsDarkMode((prev) => {
       const next = !prev;
       if (next) {
-        document.body.classList.add('dark-mode');
+        document.body.classList.add("dark-mode");
       } else {
-        document.body.classList.remove('dark-mode');
+        document.body.classList.remove("dark-mode");
       }
-      localStorage.setItem('dark-mode', String(next));
+      localStorage.setItem("dark-mode", String(next));
       return next;
     });
   };
 
   const candidatePrompt = encodeURIComponent(
-    `Tôi đang đánh giá năng lực của ${profileName} cho vị trí Kỹ sư Lập trình & Sản phẩm. Vui lòng xem xét hồ sơ và đưa ra đánh giá trực tiếp: phạm vi kỹ thuật thực tế, loại đội ngũ phù hợp nhất và giá trị cụ thể mà ứng viên sẽ đóng góp?`
+    `Tôi đang đánh giá năng lực của ${profileName} cho vị trí Kỹ sư Lập trình & Sản phẩm. Vui lòng xem xét hồ sơ và đưa ra đánh giá trực tiếp: phạm vi kỹ thuật thực tế, loại đội ngũ phù hợp nhất và giá trị cụ thể mà ứng viên sẽ đóng góp?`,
   );
 
   return (
-    <section id="home" className="snap-start relative min-h-[100dvh] md:h-dvh w-full bg-canvas bg-grid flex flex-col justify-center items-center px-6 overflow-x-hidden md:overflow-hidden select-none">
+    <section
+      id="home"
+      className="snap-start relative min-h-[100dvh] md:h-dvh w-full bg-canvas bg-grid flex flex-col justify-center items-center px-6 overflow-x-hidden md:overflow-hidden select-none"
+    >
       {/* Background radial highlight */}
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
         <div className="w-[600px] h-[600px] rounded-full bg-pink-400/5 blur-3xl" />
@@ -67,8 +70,6 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
         aria-label="Bàn làm việc số tương tác kéo thả"
         className="absolute inset-0 max-w-[1600px] mx-auto hidden md:block pointer-events-none"
       >
-       
-
         {/* Polaroid Avatar Photo */}
         <motion.div
           drag
@@ -104,7 +105,7 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
               {/* Polaroid Caption */}
               <div className="pt-2 pb-0.5 flex items-center justify-between w-full px-1">
                 <span className="font-serif italic text-xs sm:text-sm text-ink font-semibold">
-                  {profileName.split(' ').pop()} 👋
+                  {profileName.split(" ").pop()} 👋
                 </span>
                 <span className="font-mono text-[9px] sm:text-[10px] text-ink-subtle uppercase tracking-wider">
                   2026
@@ -124,7 +125,9 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
           transition={{ duration: 0.6, delay: 0.1 }}
         >
           <div className="w-44 h-44 bg-amber-100 dark:bg-amber-900/60 border border-amber-300 dark:border-amber-700/50 shadow-float rounded-xl p-4 -rotate-3 hover:rotate-0 transition-transform cursor-grab active:cursor-grabbing">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-amber-950 dark:text-amber-200 mb-1.5 font-bold">Nguyên tắc</p>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-amber-950 dark:text-amber-200 mb-1.5 font-bold">
+              Nguyên tắc
+            </p>
             <div className="space-y-1 text-[11px] text-amber-950 dark:text-amber-100 italic font-serif">
               <p>✨ Thực tế &gt; tranh luận</p>
               <p>🚀 Hoàn thành quan trọng nhất</p>
@@ -153,12 +156,16 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
               aria-label="Chuyển đổi giao diện sáng tối"
               className={`w-24 h-24 lg:w-28 lg:h-28 rounded-2xl border shadow-float flex flex-col items-center justify-center p-2.5 transition-all ${
                 isDarkMode
-                  ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
-                  : 'bg-surface-1 border-border text-ink hover:text-amber-500'
+                  ? "bg-amber-500/20 border-amber-500/50 text-amber-300"
+                  : "bg-surface-1 border-border text-ink hover:text-amber-500"
               }`}
             >
-              <Lightbulb className={`w-7 h-7 lg:w-8 lg:h-8 mb-1 ${isDarkMode ? 'fill-amber-400 text-amber-400' : ''}`} />
-              <span className="text-[10px] font-mono font-medium">{isDarkMode ? 'Chế độ Tối' : 'Chế độ Sáng'}</span>
+              <Lightbulb
+                className={`w-7 h-7 lg:w-8 lg:h-8 mb-1 ${isDarkMode ? "fill-amber-400 text-amber-400" : ""}`}
+              />
+              <span className="text-[10px] font-mono font-medium">
+                {isDarkMode ? "Chế độ Tối" : "Chế độ Sáng"}
+              </span>
             </button>
           </div>
         </motion.div>
@@ -177,15 +184,30 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
               <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
               <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
               <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
-              <p className="font-mono text-[10px] text-ink-subtle ml-2">quoc — zsh</p>
+              <p className="font-mono text-[10px] text-ink-subtle ml-2">
+                quoc — zsh
+              </p>
             </div>
             <div className="p-3 space-y-1 font-mono text-[11px]">
-              <p className="text-ink-muted"><span className="text-pink-700 dark:text-pink-400 font-bold">~ $</span> whoami</p>
+              <p className="text-ink-muted">
+                <span className="text-pink-700 dark:text-pink-400 font-bold">
+                  ~ $
+                </span>{" "}
+                whoami
+              </p>
               <p className="text-ink font-semibold">{titleRole}</p>
-              <p className="text-ink-muted mt-0.5"><span className="text-pink-700 dark:text-pink-400 font-bold">~ $</span> chuyen_mon</p>
-              <p className="text-ink">ReactJS, NextJS, NestJS &amp; TypeScript</p>
               <p className="text-ink-muted mt-0.5">
-                <span className="text-pink-700 dark:text-pink-400 font-bold">~ $</span> <span className="inline-block w-1.5 h-3.5 bg-ink-muted animate-cursor align-middle" />
+                <span className="text-pink-700 dark:text-pink-400 font-bold">
+                  ~ $
+                </span>{" "}
+                chuyen_mon
+              </p>
+              <p className="text-ink">Next.js · React · TypeScript · NestJS</p>
+              <p className="text-ink-muted mt-0.5">
+                <span className="text-pink-700 dark:text-pink-400 font-bold">
+                  ~ $
+                </span>{" "}
+                <span className="inline-block w-1.5 h-3.5 bg-ink-muted animate-cursor align-middle" />
               </p>
             </div>
           </div>
@@ -209,8 +231,12 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
               công nghệ 📂
             </span>
             <div className="flex items-center gap-2 px-4 py-2 bg-surface-1 border border-border rounded-xl shadow-float hover:scale-105 transition-all">
-              <Folder className={`w-4 h-4 text-pink-500 transition-transform ${isFolderOpen ? 'scale-110' : ''}`} />
-              <span className="font-mono text-xs text-ink font-medium">React · Next.js · NestJS</span>
+              <Folder
+                className={`w-4 h-4 text-pink-500 transition-transform ${isFolderOpen ? "scale-110" : ""}`}
+              />
+              <span className="font-mono text-xs text-ink font-medium">
+                Next.js · React · NestJS
+              </span>
             </div>
           </div>
         </motion.div>
@@ -230,7 +256,9 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
                 <Sparkles className="w-3.5 h-3.5 text-pink-500" />
                 <span>Hỏi AI</span>
               </p>
-              <p className="font-mono text-[9px] text-ink-subtle uppercase tracking-widest">Về Quốc</p>
+              <p className="font-mono text-[9px] text-ink-subtle uppercase tracking-widest">
+                Về Quốc
+              </p>
             </div>
             <div className="w-px h-6 bg-border" />
             <div className="flex items-center gap-2">
@@ -273,8 +301,12 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
       <div className="md:hidden w-full flex items-center justify-between mb-4 pt-2">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-pink-500" />
-          <span className="font-sans text-sm font-bold text-ink">{profileName}</span>
-          <span className="font-mono text-[10px] text-ink-subtle">· {titleRole}</span>
+          <span className="font-sans text-sm font-bold text-ink">
+            {profileName}
+          </span>
+          <span className="font-mono text-[10px] text-ink-subtle">
+            · {titleRole}
+          </span>
         </div>
         <button
           type="button"
@@ -283,7 +315,7 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-1 border border-border text-xs font-mono text-ink shadow-sm"
         >
           <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
-          <span>{isDarkMode ? 'Tối' : 'Sáng'}</span>
+          <span>{isDarkMode ? "Tối" : "Sáng"}</span>
         </button>
       </div>
 
@@ -312,8 +344,12 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
               />
             </div>
             <div className="pt-2 pb-0.5 flex items-center justify-between w-full px-1">
-              <span className="font-serif italic text-xs text-ink font-semibold">{profileName.split(' ').pop()} 👋</span>
-              <span className="font-mono text-[9px] text-ink-subtle uppercase tracking-wider">2026</span>
+              <span className="font-serif italic text-xs text-ink font-semibold">
+                {profileName.split(" ").pop()} 👋
+              </span>
+              <span className="font-mono text-[9px] text-ink-subtle uppercase tracking-wider">
+                2026
+              </span>
             </div>
           </div>
         </motion.div>
@@ -336,16 +372,23 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
           className="font-sans font-semibold text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.15] tracking-tight text-ink"
         >
-          {headline && headline !== 'Tôi biến sự mơ hồ thành định hướng sản phẩm rõ ràng & tạo ra giá trị với AI.' ? (
+          {headline &&
+          headline !==
+            "Tôi biến sự mơ hồ thành định hướng sản phẩm rõ ràng & tạo ra giá trị với AI." ? (
             <span>{headline}</span>
           ) : (
             <>
-              Tôi biến <span className="underline decoration-pink-400/60 decoration-wavy underline-offset-8">sự mơ hồ</span> thành{' '}
-              <span className="text-pink-500 font-bold">định hướng</span> sản phẩm &amp; <br className="hidden md:block" />
-              <span className="italic font-serif">tạo giá trị</span> cùng <span className="gradient-text-flow font-extrabold">AI</span>.
+              Tôi biến{" "}
+              <span className="underline decoration-pink-400/60 decoration-wavy underline-offset-8">
+                sự mơ hồ
+              </span>{" "}
+              thành <span className="text-pink-500 font-bold">định hướng</span>{" "}
+              sản phẩm &amp; <br className="hidden md:block" />
+              <span className="italic font-serif">tạo giá trị</span> cùng{" "}
+              <span className="gradient-text-flow font-extrabold">AI</span>.
             </>
           )}
         </motion.h1>
@@ -358,7 +401,13 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
         >
           {subIntro || (
             <>
-              Xin chào, tôi là <strong className="text-ink font-semibold">{profileName}</strong>. Một lập trình viên Full Stack &amp; Front End tâm huyết, chuyên sâu về ReactJS, Next.js, NestJS, tập trung xây dựng các ứng dụng web hiệu năng cao, tối ưu trải nghiệm người dùng.
+              Xin chào, tôi là{" "}
+              <strong className="text-ink font-semibold">{profileName}</strong>{" "}
+              — Lập trình viên Full Stack chuyên sâu về{" "}
+              <strong className="text-ink font-semibold">
+                Next.js, React, TypeScript &amp; NestJS
+              </strong>
+              , tập trung xây dựng sản phẩm web hiệu năng cao.
             </>
           )}
         </motion.p>
@@ -385,7 +434,9 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Freelance Works</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-pink-100 dark:bg-pink-950 text-pink-800 dark:text-pink-300 font-bold">Mới</span>
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-pink-100 dark:bg-pink-950 text-pink-800 dark:text-pink-300 font-bold">
+              Mới
+            </span>
           </Link>
 
           <a
@@ -399,7 +450,9 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({
 
       {/* Scroll indicator */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none opacity-40 hidden md:flex">
-        <span className="font-mono text-[10px] uppercase tracking-widest mb-1 text-ink-subtle">Cuộn xuống</span>
+        <span className="font-mono text-[10px] uppercase tracking-widest mb-1 text-ink-subtle">
+          Cuộn xuống
+        </span>
         <div className="w-4 h-7 rounded-full border border-border flex items-start justify-center p-1">
           <div className="w-1 h-2 rounded-full bg-ink-muted animate-bounce" />
         </div>

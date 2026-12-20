@@ -6,7 +6,7 @@ export const defaultProfile: Profile = {
   headline: 'Tôi biến sự mơ hồ thành định hướng sản phẩm rõ ràng & tạo ra giá trị với AI.',
   hero_status: 'Sẵn sàng hợp tác cho các dự án & cơ hội mới',
   hero_sub_text:
-    "Xin chào, tôi là Ngô Chí Quốc. Lập trình viên Full Stack & Front End chuyên sâu về ReactJS, Next.js, NestJS, tập trung xây dựng các ứng dụng web hiệu năng cao, tối ưu trải nghiệm người dùng.",
+    'Xin chào, tôi là Ngô Chí Quốc — Lập trình viên Full Stack chuyên sâu về Next.js, React, TypeScript & NestJS, tập trung xây dựng sản phẩm web hiệu năng cao.',
   avatar_url:
     'https://res.cloudinary.com/dguad3xyf/image/upload/v1776242078/MeUJ0ogEM8MjZvYWfSb9_665822b791856_cvtpl_yljpfv.jpg',
   location: 'Hồ Chí Minh, Việt Nam',
